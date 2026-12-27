@@ -4,17 +4,11 @@
 set -euo pipefail
 root=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 config="$root/tools/upstream-calendar-baseline.json"
-for cmd in jq curl; do command -v "$cmd" >/dev/null || { echo "Missing $cmd" >&2; exit 1; }; done
-jq -e '
-  type == "object" and
-  (.repository | type == "string" and test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")) and
-  (.ref | type == "string" and test("^[A-Za-z0-9_.-]+$")) and
-  (.commit | type == "string" and test("^[0-9a-f]{40}$")) and
-  (.paths | type == "array" and length > 0 and all(.[]; type == "string" and length > 0))
-' "$config" >/dev/null || { echo 'Invalid Cinnamon upstream baseline' >&2; exit 1; }
-repository=$(jq -r '.repository' "$config")
-reference=$(jq -r '.ref' "$config")
-baseline=$(jq -r '.commit' "$config")
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+"${CXX:-c++}" -std=c++17 "$root/tools/watch.cpp" -o "$work/watch"
+row=$("$work/watch" "$config" baseline)
+IFS=$'\t' read -r repository reference baseline <<< "$row"
 request() {
   local -a auth=()
   [[ -z "${GITHUB_TOKEN:-}" ]] || auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
@@ -27,7 +21,7 @@ request() {
 branch=$(request "https://api.github.com/repos/$repository/branches/$reference") || {
   echo 'Cannot certify Cinnamon calendar drift state: branch request failed' >&2; exit 1;
 }
-latest=$(jq -er 'if type=="object" then .commit.sha else empty end | select(type == "string" and test("^[0-9a-f]{40}$"))' <<< "$branch") || {
+latest=$("$work/watch" "$config" branch <<< "$branch") || {
   echo 'Cannot certify Cinnamon calendar drift state: invalid branch response' >&2; exit 1;
 }
 if [[ "$latest" == "$baseline" ]]; then
@@ -37,15 +31,10 @@ fi
 compare=$(request "https://api.github.com/repos/$repository/compare/$baseline...$latest?per_page=100") || {
   echo 'Cannot certify Cinnamon calendar drift state: comparison request failed' >&2; exit 1;
 }
-jq -e 'type == "object" and (.files | type == "array") and
-  (.files | length < 300) and all(.files[]; type == "object" and (.filename | type == "string"))' <<< "$compare" >/dev/null || {
+"$work/watch" "$config" compare <<< "$compare" > "$work/changed" || {
   echo 'Cannot certify Cinnamon calendar drift state: invalid, truncated or 300-file API comparison' >&2; exit 1;
 }
-paths=$(jq -c '.paths' "$config")
-mapfile -t changed < <(jq -r --argjson watched "$paths" '
-  [.files[].filename as $name |
-    select(any($watched[]; . as $prefix | $name == $prefix or ($name | startswith($prefix)))) |
-    $name] | sort | .[]' <<< "$compare")
+mapfile -t changed < "$work/changed"
 if (("${#changed[@]}" == 0)); then
   echo "Cinnamon advanced from $baseline to $latest, with no watched calendar changes."
   exit 0

@@ -339,7 +339,7 @@ def main() -> None:
     assert "release-handoff.py release-requested" in workflow
     assert "--published-version" in workflow
     assert "releases?per_page=100" in workflow
-    assert "select(.draft == false and .prerelease == false)" in workflow
+    assert "and (eq .draft false) (eq .prerelease false)" in workflow
     assert "sort -V | tail -n 1" in workflow
     assert "releases/latest" not in workflow
     assert "github.event.before" not in workflow

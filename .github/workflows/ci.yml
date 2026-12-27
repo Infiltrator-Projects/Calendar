@@ -112,7 +112,7 @@ jobs:
           apt-get install -y --no-install-recommends \
             build-essential gettext gobject-introspection gjs curl \
             libglib2.0-dev libgtk-3-dev libicu-dev nodejs \
-            pkg-config python3 jq
+            pkg-config python3
       - name: Install independently released provider test dependencies
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -201,7 +201,7 @@ jobs:
           published_tag="$(
             gh api --paginate \
               "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-              --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' | \
+              --template '{{range .}}{{if and (eq .draft false) (eq .prerelease false)}}{{println .tag_name}}{{end}}{{end}}' | \
               sort -V | tail -n 1
           )"
           python3 tools/release-handoff.py release-requested \
@@ -262,7 +262,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
-            ca-certificates curl cinnamon dbus-x11 git libglib2.0-bin python3 xvfb jq
+            ca-certificates curl cinnamon dbus-x11 git libglib2.0-bin python3 xvfb g++
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: false
@@ -308,7 +308,7 @@ jobs:
       - name: Prepare clean Debian container
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends build-essential ca-certificates curl git gjs python3 jq
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl git gjs python3
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true

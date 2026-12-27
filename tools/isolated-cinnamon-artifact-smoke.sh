@@ -35,7 +35,7 @@ if [[ ! -f /.dockerenv || "$(id -u)" -ne 0 ]]; then
     exit 1
 fi
 
-for command_name in Xvfb dbus-run-session cinnamon gdbus dpkg-deb jq; do
+for command_name in Xvfb dbus-run-session cinnamon gdbus dpkg-deb; do
     command -v "$command_name" >/dev/null 2>&1 || {
         printf 'Isolated Cinnamon qualification is missing required command: %s\n' "$command_name" >&2
         exit 1
@@ -94,7 +94,8 @@ trap cleanup EXIT HUP INT TERM
 chmod 700 "$TEST_RUNTIME"
 dpkg-deb -x "$DEB" "$STAGE_ROOT"
 "$ROOT/tools/temporal-packages.sh" install "$RESOURCES_DIRECTORY"
-mapfile -t provider_packages < <(jq -er '.[].filename' "$RESOURCES_DIRECTORY/providers.json")
+# The verified directory contains exactly the packages in the snapshot.
+mapfile -t provider_packages < <(find "$RESOURCES_DIRECTORY" -maxdepth 1 -type f -name '*.deb' -printf '%f\n' | LC_ALL=C sort)
 if [[ "${#provider_packages[@]}" -ne 54 ]]; then
     echo "Exact provider snapshot must contain 54 packages." >&2
     exit 1

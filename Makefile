@@ -23,7 +23,7 @@ DIST_DIR := dist
 # authoritative when the preferred MB Corpo families are unavailable.
 INFILTRATR_COMMON_DIR := src/vendor/infiltratr-common
 INFILTRATR_COMMON_URL := https://github.com/Infiltrator-Projects/Libraries.git
-INFILTRATR_COMMON_COMMIT := dc4aac326964ca4400b6e21851d16eea674040c8
+INFILTRATR_COMMON_COMMIT := 1315ab588c7de7d35ae64039bfb006d7e7c5ca27
 INFILTRATR_COMMON_VERSION := 1.19.80
 LIB_BASENAME := calendar
 LIB_SONAME := lib$(LIB_BASENAME).so.0

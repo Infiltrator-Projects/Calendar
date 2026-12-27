@@ -55,11 +55,13 @@ jobs:
         run: |
           set -euo pipefail
 
-          mapfile -t release_ids < <(
-            gh api --paginate \
-              "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-              --jq ".[] | select(.tag_name == \"${RELEASE_TAG}\") | .id"
-          )
+          matches=$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            --template '{{range .}}{{printf "%s\t%.0f\n" .tag_name .id}}{{end}}' |
+            awk -F '\t' -v tag="$RELEASE_TAG" '$1 == tag {print $2}')
+          release_ids=()
+          if [[ -n "$matches" ]]; then mapfile -t release_ids <<< "$matches"; fi
+          release_format='{{printf "%.0f\t%s\t%s\t%t" .id .tag_name .target_commitish .draft}}'
           if (( ${#release_ids[@]} > 1 )); then
             printf 'More than one GitHub release uses tag identity %s.\n' \
               "$RELEASE_TAG" >&2
@@ -69,7 +71,8 @@ jobs:
           release_was_published=false
           if (( ${#release_ids[@]} == 1 )); then
             release_id=${release_ids[0]}
-            release_json=$(gh api \
+            [[ $release_id =~ ^[0-9]+$ ]] || exit 1
+            release_row=$(gh api --template "$release_format" \
               "repos/${GITHUB_REPOSITORY}/releases/${release_id}")
           else
             if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" \
@@ -82,7 +85,7 @@ jobs:
             fi
 
             notes=$(cat "$RELEASE_NOTES")
-            release_json=$(gh api --method POST \
+            release_row=$(gh api --template "$release_format" --method POST \
               "repos/${GITHUB_REPOSITORY}/releases" \
               -f tag_name="$RELEASE_TAG" \
               -f target_commitish="$RELEASE_HEAD" \
@@ -90,12 +93,11 @@ jobs:
               -f body="$notes" \
               -F draft=true \
               -F prerelease=false)
-            release_id=$(jq -r '.id' <<<"$release_json")
           fi
 
-          release_tag=$(jq -r '.tag_name' <<<"$release_json")
-          release_target=$(jq -r '.target_commitish' <<<"$release_json")
-          release_is_draft=$(jq -r '.draft' <<<"$release_json")
+          IFS=$'\t' read -r release_id release_tag release_target release_is_draft <<< "$release_row"
+          [[ $release_id =~ ^[0-9]+$ ]] || exit 1
+          if (( ${#release_ids[@]} == 1 )); then [[ $release_id == "${release_ids[0]}" ]] || exit 1; fi
           if [[ "$release_tag" != "$RELEASE_TAG" ]]; then
             printf 'Release %s reports unexpected tag %s.\n' \
               "$release_id" "$release_tag" >&2
@@ -140,7 +142,7 @@ jobs:
           mapfile -t asset_ids < <(
             gh api --paginate \
               "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?per_page=100" \
-              --jq '.[].id'
+              --template '{{range .}}{{printf "%.0f\n" .id}}{{end}}'
           )
           for asset_id in "${asset_ids[@]}"; do
             gh api --method DELETE \
@@ -175,7 +177,7 @@ jobs:
             "$RELEASE_INSTALLER_NAME" | sort)
           published_assets=$(gh api --paginate \
             "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?per_page=100" \
-            --jq '.[].name' | sort)
+            --template '{{range .}}{{println .name}}{{end}}' | sort)
           if [[ "$published_assets" != "$expected_assets" ]]; then
             printf 'Release %s has an unexpected asset set.\n' "$RELEASE_TAG" >&2
             printf 'Expected:\n%s\nPublished:\n%s\n' \
@@ -189,18 +191,19 @@ jobs:
             local digest=$3
             local remote_size remote_digest
 
-            remote_size=$(gh api --paginate \
+            local metadata
+            metadata=$(gh api --paginate \
               "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?per_page=100" \
-              --jq ".[] | select(.name == \"${name}\") | .size")
+              --template '{{range .}}{{printf "%s\t%.0f\t%s\n" .name .size .digest}}{{end}}' |
+              awk -F '\t' -v name="$name" '$1 == name {print $2 "\t" $3}')
+            [[ -n "$metadata" && $metadata != *$'\n'* ]] || exit 1
+            IFS=$'\t' read -r remote_size remote_digest <<< "$metadata"
             [[ "$remote_size" == "$size" ]] || {
               printf 'Release asset %s has size %s; expected %s.\n' \
                 "$name" "$remote_size" "$size" >&2
               exit 1
             }
 
-            remote_digest=$(gh api --paginate \
-              "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?per_page=100" \
-              --jq ".[] | select(.name == \"${name}\") | .digest // \"\"")
             if [[ "$remote_digest" != "sha256:${digest}" ]]; then
               printf 'Release asset %s digest is %s; expected sha256:%s.\n' \
                 "$name" "${remote_digest:-<missing>}" "$digest" >&2
@@ -221,23 +224,23 @@ jobs:
         run: |
           set -euo pipefail
 
+          release_format='{{printf "%s\t%t\t%s" .tag_name .draft .target_commitish}}'
           if [[ "$RELEASE_WAS_PUBLISHED" == "false" ]]; then
-            release_json=$(gh api --method PATCH \
+            release_row=$(gh api --template "$release_format" --method PATCH \
               "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" \
               -F draft=false \
               -f make_latest=true)
           else
-            release_json=$(gh api \
+            release_row=$(gh api --template "$release_format" \
               "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}")
           fi
 
-          [[ "$(jq -r '.tag_name' <<<"$release_json")" == "$RELEASE_TAG" ]]
-          [[ "$(jq -r '.draft' <<<"$release_json")" == "false" ]]
-          [[ "$(jq -r '.target_commitish' <<<"$release_json")" == "$RELEASE_HEAD" ]]
+          IFS=$'\t' read -r actual_tag draft target <<< "$release_row"
+          [[ "$actual_tag" == "$RELEASE_TAG" && "$draft" == false && "$target" == "$RELEASE_HEAD" ]]
 
           tag_commit=$(gh api \
             "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" \
-            --jq '.object.sha')
+            --template '{{.object.sha}}')
           if [[ "$tag_commit" != "$RELEASE_HEAD" ]]; then
             printf 'Published tag %s points to %s; expected qualified revision %s.\n' \
               "$RELEASE_TAG" "$tag_commit" "$RELEASE_HEAD" >&2
