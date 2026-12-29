@@ -128,8 +128,7 @@ CPPFLAGS += -Isrc/app -Isrc/core -Isrc/adapters -I$(INFILTRATR_COMMON_DIR)/inclu
 	-DCALENDAR_VERSION=\"$(VERSION)\" \
 	-DCALENDAR_SOURCE_ID=\"calendar-$(VERSION)\" \
 	-DCALENDAR_BUILD_PROFILE=\"$(BUILD_MODE)\" \
-	-DGETTEXT_PACKAGE=\"$(UUID)\" \
-	-DU_DISABLE_RENAMING=1
+	-DGETTEXT_PACKAGE=\"$(UUID)\"
 BUILD_MODE ?= generic
 GENERIC_CFLAGS := -O2 -g
 # Apply the same compiler-probed ELF call/visibility optimisations as

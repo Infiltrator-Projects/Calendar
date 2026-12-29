@@ -42,7 +42,7 @@
     "name": "Traditional Chinese Lunisolar Calendar",
     "package": "infiltrator-calendar-chinese",
     "resource": "/System/Resources/Calendars/Traditional Chinese Lunisolar Calendar.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Calendar-Coptic",
@@ -60,7 +60,7 @@
     "name": "Korean Dangi Calendar",
     "package": "infiltrator-calendar-dangi",
     "resource": "/System/Resources/Calendars/Korean Dangi Calendar.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Calendar-Egyptian-Nabonassar",
