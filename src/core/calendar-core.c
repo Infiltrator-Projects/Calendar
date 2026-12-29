@@ -268,8 +268,7 @@ calendar_calendar_engine_format_date(
     /*
      * Formatting must obey the same supported-domain contract as arithmetic.
      * This is especially important for bounded providers such as Umm al-Qura:
-     * host ICU may be willing to format dates that Calendar intentionally does
-     * not claim to convert or navigate.
+     * only format dates that the provider can convert and navigate.
      */
     return engine->provider->format(engine->provider, jdn, part);
 }

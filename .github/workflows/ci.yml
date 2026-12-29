@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             build-essential clang desktop-file-utils gettext gobject-introspection gjs curl \
-            gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev libicu-dev nodejs \
+            gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev nodejs \
             pkg-config python3 shellcheck xauth xdotool xvfb xz-utils
       - name: Install independently released provider test dependencies
         env:
@@ -82,8 +82,8 @@ jobs:
           DEB_BUILD_OPTIONS: nocheck
         run: tools/live-cinnamon-ci-smoke.sh
 
-  icu-compat:
-    name: ICU ${{ matrix.icu_major }} runtime
+  debian-compat:
+    name: Calendar on ${{ matrix.image }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -91,9 +91,7 @@ jobs:
       matrix:
         include:
           - image: debian:12
-            icu_major: 72
           - image: debian:13
-            icu_major: 76
     container:
       image: ${{ matrix.image }}
     steps:
@@ -111,18 +109,17 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             build-essential gettext gobject-introspection gjs curl \
-            libglib2.0-dev libgtk-3-dev libicu-dev nodejs \
+            libglib2.0-dev libgtk-3-dev nodejs \
             pkg-config python3
       - name: Install independently released provider test dependencies
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: tools/test-resources.sh "$RUNNER_TEMP/independent-providers"
-      - name: Verify ICU major and execute Calendar tests
+      - name: Verify Calendar without direct ICU dependencies
         shell: bash
         run: |
           set -euo pipefail
-          ldconfig -p | grep -Eq "libicuuc\\.so\\.${{ matrix.icu_major }}([[:space:]]|$)"
-          make clean test
+          make clean test validate-runtime-deps
 
   sanitizer:
     name: ASan / UBSan
@@ -137,7 +134,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             build-essential gettext gobject-introspection gjs \
-            gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev libicu-dev pkg-config
+            gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev pkg-config
       - name: Install independently released provider test dependencies
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -157,7 +154,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential gcovr gettext gjs libglib2.0-dev libgtk-3-dev libicu-dev pkg-config
+            build-essential gcovr gettext gjs libglib2.0-dev libgtk-3-dev pkg-config
       - name: Install independently released provider test dependencies
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -177,7 +174,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            clang-tidy libglib2.0-dev libgtk-3-dev libicu-dev pkg-config
+            clang-tidy libglib2.0-dev libgtk-3-dev pkg-config
       - name: Clang-Tidy
         run: make static-analysis
 
@@ -212,7 +209,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             build-essential debhelper desktop-file-utils devscripts gettext gobject-introspection gjs curl \
-            gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev libicu-dev nodejs \
+            gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev nodejs \
             pkg-config python3 python3-pypdf python3-reportlab xz-utils \
             lintian shellcheck
       - name: Render installed manual using verified MB Corpo fonts
@@ -409,7 +406,7 @@ jobs:
       needs.debian-package.outputs.release_requested == 'true'
     needs:
       - native
-      - icu-compat
+      - debian-compat
       - sanitizer
       - coverage
       - static-analysis

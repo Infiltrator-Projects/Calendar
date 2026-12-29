@@ -22,11 +22,11 @@ A familiar name, convenient formula, plausible output or another desktop applica
 The temporal architecture combines several kinds of model:
 
 - native calendar modules that own conversion, navigation and date presentation;
-- resource-owned ICU/CLDR bridges for the delegated lunisolar models and locale data;
+- provider-owned lunisolar calculations and presentation;
 - clock modules that own both rendering and exact next-visible-boundary scheduling;
 - application-owned event semantics that normalise CalendarServer data into interval contracts.
 
-Common discovers, validates and loads these resources. Calendar, Files, System Settings and the desktop consume the same executable resource ABIs. The independently installed resource pack owns the algorithms, ICU runtime dependency and translations; uninstalling a consumer does not remove it.
+Common discovers, validates and loads these resources. Calendar, Files, System Settings and the desktop consume the same executable resource ABIs. The independently installed resource pack owns the algorithms and translations. Uninstalling a consumer does not remove it.
 
 These classes have different authorities and should not be described as though they share one source of truth.
 
@@ -36,15 +36,15 @@ These classes have different authorities and should not be described as though t
 | --- | --- |
 | OS-following panel time | CinnamonDesktop.WallClock |
 | Explicit 12/24-hour clocks and Gregorian date presentation | Independently installed clock/calendar resources |
-| Gregorian, Hebrew, Persian, Indian, Coptic, Ethiopic, Buddhist, Japanese, Minguo, Islamic civil/tabular and Umm al-Qura arithmetic/navigation | Calendar Resources deterministic native algorithms, with locale-sensitive formatting still delegated to ICU/CLDR |
-| Computational Islamic, Chinese and Dangi lunisolar conversion/navigation | ICU/CLDR calendar implementations |
+| Gregorian, Hebrew, Persian, Indian, Coptic, Ethiopic, Buddhist, Japanese, Minguo, Islamic civil/tabular and Umm al-Qura arithmetic/navigation | Calendar Resources deterministic native algorithms and provider-owned formatting |
+| Computational Islamic, Chinese and Dangi lunisolar conversion/navigation | Independent provider calculations |
 | Julian, ISO week, French Republican, Roman, Mayan, Badíʿ, International Fixed, World, Positivist, Revised Julian, Byzantine Anno Mundi, Egyptian civil (Nabonassar era) and traditional Armenian calendars | Calendar Resources deterministic native algorithms |
 | French Republican decimal, Internet, Unix, hexadecimal, binary and Chinese hundred-kè clocks | Independent clock resources owning both rendering and exact display-boundary scheduling |
 | Sidereal, solar, Roman temporal, Edo seasonal, Italian, Babylonian-hour, Indian ghaṭī and Nuremberg clocks | Independent clock resources owning rendering and astronomical boundary scheduling using configured coordinates where required |
 
 Sweden's 1700–1753 civil calendar is modelled explicitly, including 30 February 1712.
 
-Chinese and Dangi date/year labels use ICU/CLDR's localized native cyclic year names (`U`), such as `bing-wu`, `丙午` or `병오`. They do not add a related Gregorian year (`r`) or display a bare cycle-year counter (`y`). These traditional names repeat every sixty years; canonical civil coordinates and navigation retain the complete underlying date independently of the displayed name. The UI language controls wording without changing calendar day/month/year rules. Common's bounded executable calendar ABI supplies the same resource presentation to Calendar, Files and System Settings.
+Chinese and Dangi date/year labels use provider-defined cyclic year names, such as `bing-wu`, `丙午` or `병오`. They do not add a related Gregorian year (`r`) or display a bare cycle-year counter (`y`). These traditional names repeat every sixty years; canonical civil coordinates and navigation retain the complete underlying date independently of the displayed name. The UI language controls wording without changing calendar day/month/year rules. Common's bounded executable calendar ABI supplies the same resource presentation to Calendar, Files and System Settings.
 
 Edo clock timestamps use Japanese branch names and traditional bell numerals, with surrounding wording in the UI language. Branch names distinguish the repeated day/night bell counts; English animal explanations belong outside timestamps. The two documented solar-boundary models remain separate. Conventional 12-hour clock markers follow the requested locale, including locale-specific ordering, through the selected clock resource.
 
@@ -56,21 +56,21 @@ The installed resource package contains 31 independent calendars and 23 independ
 
 | Provider id | Range / continuation contract |
 | --- | --- |
-| `gregorian` | Resource-owned proleptic Gregorian arithmetic across the representable civil-date domain; locale-sensitive formatting remains ICU/CLDR-backed. |
+| `gregorian` | Resource-owned proleptic Gregorian arithmetic across the representable civil-date domain. |
 | `julian` | Proleptic Julian arithmetic across Calendar's representable civil-date domain. |
 | `iso-week` | ISO week arithmetic derived from the proleptic Gregorian civil-date domain. |
-| `hebrew` | Resource-owned deterministic Hebrew arithmetic with the 19-year cycle and postponement rules; locale-sensitive formatting remains ICU/CLDR-backed. |
-| `islamic` | ICU computational Islamic model; not local crescent observation. Effective supported range is ICU-defined. |
+| `hebrew` | Resource-owned deterministic Hebrew arithmetic with the 19-year cycle and postponement rules. |
+| `islamic` | The provider computes lunar months independently of local crescent sightings. |
 | `islamic-civil` | Resource-owned civil/tabular Islamic arithmetic using the Friday epoch. |
 | `islamic-umalqura` | Resource-owned Umm al-Qura month table for 1300–1600 AH; outside that maintained table the resource reports unavailable rather than inventing a continuation. |
-| `persian` | Resource-owned Solar Hijri arithmetic compatible with the maintained ICU rule/correction set; locale-sensitive formatting remains ICU/CLDR-backed. |
-| `chinese` | ICU traditional Chinese calendar; effective supported range and cyclical fields are ICU-defined. |
+| `persian` | Resource-owned Solar Hijri arithmetic. |
+| `chinese` | Chinese provider with lunisolar calculations and cyclical year names. |
 | `indian` | Resource-owned Indian National/Saka arithmetic derived from the proleptic Gregorian year. |
 | `coptic` | Resource-owned Coptic arithmetic with its 13-month leap cycle. |
 | `ethiopian` | Resource-owned Ethiopic Amete Mihret arithmetic with its 13-month leap cycle. |
-| `buddhist` | Resource-owned Gregorian-derived Buddhist year arithmetic; locale-sensitive formatting remains ICU/CLDR-backed. |
+| `buddhist` | Resource-owned Gregorian-derived Buddhist year arithmetic. |
 | `thai-buddhist-solar` | Thai solar civil calendar from 1 April 1912: April New Year through 1940, the shortened 2483 B.E. year, and January New Year from 1941. Earlier dates and nonexistent January–March 2483 B.E. are unavailable. |
-| `japanese` | Resource-owned modern Japanese era boundaries (Meiji through Reiwa) and Gregorian-derived arithmetic; locale-sensitive formatting remains ICU/CLDR-backed. |
+| `japanese` | Resource-owned modern Japanese era boundaries (Meiji through Reiwa) and Gregorian-derived arithmetic. |
 | `minguo` | Resource-owned Republic of China/Minguo year arithmetic over the proleptic Gregorian calendar. |
 | `french-republican` | Historical epoch at JDN 2375840 (22 September 1792 = Year I), with the resource's explicit Romme-style arithmetic continuation outside the historical republican era. |
 | `roman` | Roman date naming over the proleptic Julian calendar; not a separate absolute chronology. |
@@ -82,7 +82,7 @@ The installed resource package contains 31 independent calendars and 23 independ
 | `revised-julian` | Milanković 1923 leap rule continued arithmetically in both directions, anchored where Revised Julian and Gregorian coincide at 2000-01-01. |
 | `byzantine` | Julian month/day with a 1 September year boundary and Constantinopolitan Anno Mundi era; continued arithmetically using astronomical year numbering internally. |
 | `egyptian-nabonassar` | Wandering 365-day Egyptian civil year anchored at 1 Thoth year 1 = JDN 1448638; arithmetic continuation in both directions. |
-| `dangi` | ICU Dangi calendar; effective supported range and cyclical data are ICU-defined. |
+| `dangi` | Korean Dangi provider with lunisolar calculations and cyclical year names. |
 | `ethiopic-amete-alem` | Resource-owned Ethiopic Amete Alem arithmetic using the maintained 5500-year era offset. |
 | `islamic-tbla` | Resource-owned tabular Islamic arithmetic using the astronomical Thursday epoch. |
 | `armenian-traditional` | Traditional 365-day wandering year anchored to 11 July 552 Julian, with twelve 30-day months plus five epagomenal days and no leap day; arithmetic continuation in both directions. |
@@ -145,7 +145,7 @@ Calendar treats references as evidence for specific rules, not as a blanket clai
 | Model / decision | Primary reference used by the implementation |
 | --- | --- |
 | General calendrical algorithms, epochs and cross-calendar reference practice | Edward M. Reingold and Nachum Dershowitz, *Calendrical Calculations: The Ultimate Edition*, 4th ed., Cambridge University Press, 2018, DOI [10.1017/9781107415058](https://doi.org/10.1017/9781107415058) |
-| ICU-backed calendar variants and locale data | [Unicode TR35 / LDML](https://unicode.org/reports/tr35/) and [ICU](https://icu.unicode.org/) calendar implementations |
+| Regional weekend rules | [Unicode TR35 / LDML](https://unicode.org/reports/tr35/) |
 | Solar equation-of-time/declination and sunrise/sunset conventions | NOAA Global Monitoring Laboratory, [Solar Calculation Details](https://gml.noaa.gov/grad/solcalc/calcdetails.html), using a Meeus-derived model and the conventional 0.833° sunrise/sunset assumption |
 | Equinox calculation | Jean Meeus, *Astronomical Algorithms*, 2nd ed., Willmann-Bell, 1998 |
 | ΔT conversion used by the modern Badíʿ calculation | Fred Espenak and Jean Meeus, NASA GSFC, [Polynomial Expressions for Delta T](https://eclipse.gsfc.nasa.gov/LEcat5/deltatpoly.html) |

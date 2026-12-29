@@ -59,8 +59,7 @@ test_calendar_reference_vectors(void)
      * Stable civil/epoch anchors exercise every registered provider without
      * relying on locale-sensitive month names.  Most vectors are epoch/new-
      * year identities; Chinese year numbering is intentionally left open
-     * because ICU exposes the sexagenary-cycle counter separately from the
-     * native year name used for display.
+     * because the displayed cyclic name repeats every sixty years.
      */
     static const CalendarReferenceVector vectors[] = {
         { "gregorian", 2000, 1, 1, 2000, 1, 1 },

@@ -10,7 +10,7 @@ The versioned `calendar_format_date_v1` export is a narrow cross-application bou
 
 Calendar begins with the behaviour that chronology, astronomy, historical evidence and time standards actually justify rather than treating an existing desktop calendar as the specification.
 
-First principles does not mean reimplementing every dependency. Cinnamon, GLib, ICU/CLDR where still required, and Libraries are appropriate where their documented contracts are the strongest engineering choice. The project owns the semantics that are specific to Calendar and delegates only the mechanisms or data for which another component is authoritative.
+First principles does not mean reimplementing every dependency. Cinnamon, GLib and Libraries are appropriate where their documented contracts are the strongest engineering choice. The project owns the semantics that are specific to Calendar and delegates only the mechanisms or data for which another component is authoritative.
 
 A dependency is therefore chosen deliberately. Convenience, convention or similarity to another calendar application is not enough to transfer ownership of product behaviour.
 
@@ -27,10 +27,10 @@ platform-neutral Calendar domain contracts
                     ↓
 chronology / clocks / astronomy / event semantics
 
-ICU / CLDR                    Libraries (exact pinned release)
+Independent providers         Libraries (exact pinned release)
      ↓                                  ↓
-locale/calendar authority     reusable checked arithmetic /
-where explicitly delegated    formatting / timing / loading /
+date and time calculations    reusable checked arithmetic /
+and localised formatting      formatting / timing / loading /
                                UTF-8 / allocation primitives
 ```
 
@@ -61,7 +61,7 @@ Calendar's `time-formats.c` maps stable enum identities to Common resource IDs w
 
 The calendar algorithms, astronomical rules and private helpers live exclusively in the independent `Calendar-*` and `Clock-*` repositories. Common contains no provider implementation copies, and the Calendar application links no resource algorithms. Common owns the provider ABIs and discovery, while each module owns its chronology or clock semantics. Shared Gregorian/JDN coordinate helpers supply no selectable chronology or clock fallback.
 
-Each independent provider package owns its ICU runtime requirement and any provider-specific translations. Calendar's native installer installs only Calendar; removing a consumer does not take ownership of the system temporal resources.
+Each independent provider package owns its calculations and translations. Calendar's native installer installs only Calendar; removing a consumer does not take ownership of the system temporal resources.
 
 Ownership is visible at API boundaries. Caller-owned values, returned heap data, snapshots, compatibility ABI objects and adapter-owned platform state should not be inferred from accidental implementation detail.
 
@@ -117,9 +117,9 @@ Malformed external data is rejected or normalised once at the adapter/domain bou
 
 ## Localisation and text ownership
 
-Project-owned strings use gettext. ICU/CLDR and Cinnamon remain authoritative for locale-sensitive calendar names, weekend policy and conventional date/time presentation where Calendar explicitly delegates those responsibilities.
+Project-owned strings use gettext. Providers supply calendar names and clock values. Calendar uses local CLDR weekend rules. Cinnamon handles desktop presentation.
 
-UTF-8, locale and translation handling must not become hidden chronology policy. A locale difference may affect presentation or ICU-owned data; it must not silently change a Calendar-owned mathematical rule.
+UTF-8, locale and translation handling must not become hidden chronology policy. A locale difference may affect presentation. It must not silently change a Calendar-owned mathematical rule.
 
 ## Common
 

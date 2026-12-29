@@ -195,11 +195,11 @@ endif
 REPRO_SEED_PREFIX ?= calendar-$(VERSION)
 LDFLAGS += -Wl,-z,relro,-z,now -Wl,--as-needed
 SHARED_LDFLAGS = $(LDFLAGS) -Wl,--version-script=src/abi/calendar.map
-GLIB_CFLAGS = $(shell $(PKG_CONFIG) --cflags gio-2.0 gobject-2.0 icu-i18n)
+GLIB_CFLAGS = $(shell $(PKG_CONFIG) --cflags gio-2.0 gobject-2.0)
 GLIB_LIBS = $(shell $(PKG_CONFIG) --libs gio-2.0 gobject-2.0)
 GTK_CFLAGS = $(shell $(PKG_CONFIG) --cflags gtk+-3.0)
 GTK_LIBS = $(shell $(PKG_CONFIG) --libs gtk+-3.0)
-CORE_CFLAGS = $(shell $(PKG_CONFIG) --cflags glib-2.0 icu-i18n)
+CORE_CFLAGS = $(shell $(PKG_CONFIG) --cflags glib-2.0)
 CORE_LIBS = $(shell $(PKG_CONFIG) --libs glib-2.0)
 DYNLIB_LIBS = -ldl
 PLATFORM_LIBS = $(DYNLIB_LIBS) -pthread
@@ -292,8 +292,6 @@ endif
 		echo "Missing build dependency: libglib2.0-dev" >&2; exit 1; }
 	@$(PKG_CONFIG) --exists glib-2.0 || { \
 		echo "Missing build dependency: libglib2.0-dev" >&2; exit 1; }
-	@$(PKG_CONFIG) --exists icu-i18n || { \
-		echo "Missing build dependency: libicu-dev" >&2; exit 1; }
 	@$(PKG_CONFIG) --exists gtk+-3.0 || { \
 		echo "Missing build dependency: libgtk-3-dev" >&2; exit 1; }
 	@command -v msgfmt >/dev/null || { \

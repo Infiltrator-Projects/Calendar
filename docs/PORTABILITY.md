@@ -2,7 +2,7 @@
 
 # Portability
 
-Calendar is portable at its domain boundaries rather than by pretending that the current Cinnamon implementation is platform-neutral. Chronology, clock, astronomy and event semantics should remain testable without a running desktop. The core may use GLib foundational types, strings, containers and civil-time helpers; GObject/GVariant facades, Cinnamon presentation, desktop lifecycle and other platform integration stay behind explicit seams. ICU/CLDR is delegated where its documented calendar/locale contract remains authoritative. Fixed-rule chronology and clock arithmetic belong to independently installed Common resource modules, not the Calendar application.
+Calendar is portable at its domain boundaries rather than by pretending that the current Cinnamon implementation is platform-neutral. Chronology, clock, astronomy and event semantics should remain testable without a running desktop. The core may use GLib foundational types, strings, containers and civil-time helpers; GObject/GVariant facades, Cinnamon presentation, desktop lifecycle and other platform integration stay behind explicit seams. The core stores its CLDR weekend rules locally. Fixed-rule chronology and clock arithmetic belong to independently installed Common resource modules, not the Calendar application.
 
 ## Language and interface policy
 
@@ -44,7 +44,7 @@ Binary or ABI-facing structures must use explicit-width types where width is par
 
 ## Unicode, locale and translation boundaries
 
-Project-owned interface strings use gettext. ICU/CLDR and Cinnamon remain authoritative for the locale-sensitive material they own, including calendar names, weekend policy and conventional date/time presentation.
+Project-owned interface strings use gettext. Providers format calendar names and clock values. Cinnamon handles desktop presentation.
 
 UTF-8 crossing native/JavaScript/platform boundaries must be validated or handled through APIs whose contract already guarantees valid text. Locale-sensitive data must not be converted into hard-coded English policy merely to simplify portable code.
 
@@ -56,7 +56,7 @@ Portability work must distinguish public/user-facing naming from compatibility i
 
 ## Dependency boundary
 
-Calendar may depend on Cinnamon, GLib, pinned Libraries and the shrinking ICU/CLDR boundary where their documented contracts are the strongest engineering choice. A dependency must not silently become the owner of Calendar-specific policy.
+Calendar may depend on Cinnamon, GLib and pinned Libraries where their documented contracts are the strongest engineering choice. A dependency must not silently become the owner of Calendar-specific policy.
 
 Generic mechanisms belong in Common when their contract is genuinely reusable and at least as strong as the best local implementation. Provider-specific chronology, continuation rules and astronomical policy remain in independently installed temporal resources; Calendar owns grid, event and desktop integration semantics.
 

@@ -55,7 +55,7 @@ Calendar prefers the MB Corpo family names defined by the pinned Common typograp
 
 Location-dependent clocks do not silently assume Greenwich. They show `N/A LOC` until geographic location is configured in **System Settings → Date & Time**. On a Mint-only installation with no persisted Infiltrator temporal policy those extended clock modes are not selected, so Calendar remains on Cinnamon's conventional clock path.
 
-Calendar workday styling follows ICU/CLDR weekend data for the active locale, including regions whose weekend is not Saturday/Sunday. If locale weekend data is unavailable, Calendar falls back to Monday-Friday workdays.
+Calendar workday styling uses a local table of CLDR weekend rules for the active locale, including regions whose weekend is not Saturday/Sunday. If locale weekend data is unavailable, Calendar falls back to Monday-Friday workdays.
 
 ## Documentation
 
@@ -80,7 +80,7 @@ Code and tests remain authoritative for executable behaviour. Immutable tags and
 | Cinnamon frontend | Panel/popup presentation, settings and desktop lifecycle |
 | Calendar core and adapters | Civil coordinates, grid construction, event semantics, native presentation boundary and timer orchestration |
 | Pinned Common library | Shared primitives, temporal policy, resource discovery, ABI validation and loading |
-| Independently installed Common resources | Calendar conversion, clock rendering, astronomical models and next-visible-tick boundaries; ICU/CLDR where delegated |
+| Independently installed Common resources | Calendar conversion, clock rendering, astronomical models and next-visible-tick boundaries |
 
 The source tree is grouped by responsibility:
 
@@ -95,7 +95,7 @@ src/
 └── vendor/     Pinned Libraries submodule
 ```
 
-Chronology, continuation and astronomy source, tests, builds and packages live exclusively in the independent provider repositories. Common owns the resource ABI, discovery, validation, loading and policy integration. Cinnamon owns desktop integration. Provider-specific model and authority choices, including ICU/CLDR delegation and owned lunar tables, are documented in each provider repository.
+Chronology, continuation and astronomy source, tests, builds and packages live exclusively in the independent provider repositories. Common owns the resource ABI, discovery, validation, loading and policy integration. Cinnamon owns desktop integration. Provider-specific model and authority choices, are documented in each provider repository.
 
 The installed `libcalendar.so.0` ABI and established `Calendar` compatibility identifiers remain stable runtime contracts even though the visible product is **Calendar** and the Debian package is `calendar`.
 
@@ -103,7 +103,7 @@ Detailed representation, event ownership, failure, security and release contract
 
 ## Correctness and model scope
 
-Historical calendars and clocks are deterministic computational models rather than claims about every historical locality or observational practice. Islamic results are not local crescent observations; solar and seasonal clocks use defined astronomical approximations and may be unavailable at polar latitudes. Japanese modern-era boundaries are resource-owned for stable cross-ICU behaviour, while locale-sensitive era wording and other explicitly delegated presentation data continue to use ICU/CLDR.
+Historical calendars and clocks are deterministic computational models rather than claims about every historical locality or observational practice. Islamic results are not local crescent observations; solar and seasonal clocks use defined astronomical approximations and may be unavailable at polar latitudes. The Japanese provider owns modern era boundaries and era labels.
 
 The evidence hierarchy, exact model authorities, continuation rules, astronomical references and admission requirements for new calendars/clocks are maintained in [MODELS.md](docs/MODELS.md).
 
@@ -115,7 +115,7 @@ Install the development dependencies on Debian 13, Linux Mint 22 or Ubuntu 24.04
 
 ```bash
 sudo apt install build-essential clang debhelper gettext gobject-introspection gjs \
-    gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev libicu-dev nodejs pkg-config \
+    gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev nodejs pkg-config \
     python3 shellcheck git
 ```
 
@@ -182,7 +182,7 @@ GitHub supplies the standard source ZIP and tarball for each immutable release t
 
 Project-owned catalogues are shipped for German, Spanish, French, Italian, Brazilian Portuguese, Russian, Japanese, Australian English, British English and United States English.
 
-Every maintained catalogue is merged deterministically against the generated POT during validation, so a new UI string cannot silently leave non-English catalogues structurally stale. ICU and Cinnamon continue to localise the calendar/date material they own.
+Every maintained catalogue is merged deterministically against the generated POT during validation, so a new UI string cannot silently leave non-English catalogues structurally stale. Providers format their calendar and clock values. Cinnamon handles desktop presentation.
 
 ## Project policies
 

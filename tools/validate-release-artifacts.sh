@@ -41,9 +41,17 @@ if grep -q -- '-march=native' "$STAGE/usr/share/doc/calendar/BUILD-INFO"; then
     echo 'Generic application package contains native-only tuning' >&2
     exit 1
 fi
-if readelf -d "$STAGE/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" | grep -Eq 'Shared library: \[libicu'; then
-    echo 'Calendar application must not acquire the resource ICU dependency' >&2
+dependencies=$(dpkg-deb -f "$DEB" Depends Pre-Depends)
+if printf '%s\n' "$dependencies" | grep -Eiq 'libicu|icu-devtools'; then
+    echo 'Calendar package must not require ICU' >&2
     exit 1
 fi
+for binary in "$STAGE/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" "$STAGE/usr/libexec/calendar-about"; do
+    dynamic=$(readelf -dW "$binary")
+    if printf '%s\n' "$dynamic" | grep -Eq 'Shared library: \[libicu'; then
+        echo "Unexpected ICU dependency in $binary" >&2
+        exit 1
+    fi
+done
 "$RUN" --verify-only
 printf 'Calendar application artifacts verified; shared resources are released by Common.\n'

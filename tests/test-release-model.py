@@ -410,9 +410,20 @@ def main() -> None:
     )
     assert publish_index < tag_verify_index
 
+    for build_input in (
+        "Makefile",
+        "debian/control",
+        "tools/local-installer.sh.in",
+        ".github/workflows/ci.yml",
+        ".github/workflows/pr.yml",
+    ):
+        contents = read(build_input)
+        for dependency in ("libicu-dev", "icu-i18n", "icu-uc"):
+            assert dependency not in contents, (build_input, dependency)
+
     for required_job in (
         "native:",
-        "icu-compat:",
+        "debian-compat:",
         "sanitizer:",
         "coverage:",
         "static-analysis:",

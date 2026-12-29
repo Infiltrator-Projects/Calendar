@@ -18,7 +18,7 @@ Calendar combines a portable native chronology/event core, thin adapters and a C
 
 ## Language and dependency policy
 
-C and C++ are preferred for project-owned native code; neither is preferred over the other merely by language. Cinnamon integration necessarily uses its JavaScript platform boundary. ICU/CLDR and Cinnamon are used where their documented contracts are authoritative; they do not replace Calendar's ownership of chronology, continuation rules or project-specific behaviour.
+C and C++ are preferred for project-owned native code; neither is preferred over the other merely by language. Cinnamon integration necessarily uses its JavaScript platform boundary. Keep chronology and clock calculations in the providers. Calendar and its providers must build without requiring ICU.
 
 ## Build and validation
 

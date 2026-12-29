@@ -11,7 +11,6 @@ Build-Depends:
  gjs,
  libglib2.0-dev,
  libgtk-3-dev,
- libicu-dev,
  nodejs,
  pkg-config,
  python3 <!pkg.calendar.bundled-gir>,
@@ -94,5 +93,4 @@ Description: Cinnamon clock and calendar application
  .
  A platform-neutral C core handles conversion, grid construction, event
  intervals and precise scheduling. Thin native and JavaScript adapters provide
- Cinnamon integration. The same amd64 package can use the system ICU supplied
- by Ubuntu/Mint or Debian.
+ Cinnamon integration.
