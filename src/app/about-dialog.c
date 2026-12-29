@@ -10,11 +10,25 @@
  * intentionally headless for release and package qualification.
  */
 
-#include <gtk/gtk.h>
+#include <glib-object.h>
 #include <infiltratr/core.h>
 #include <stdio.h>
 
 #include "project-info.h"
+
+/*
+ * GTK 3 has a stable C ABI. Keep the two types opaque and let GObject
+ * set the public GtkAboutDialog properties. This avoids GTK development
+ * headers and their HarfBuzz/ICU development dependencies. The package
+ * still links libgtk-3.so.0 normally so dpkg records the runtime dependency.
+ */
+typedef struct _GtkWidget GtkWidget;
+typedef struct _GtkDialog GtkDialog;
+
+extern void gtk_init(int *argc, char ***argv);
+extern GtkWidget *gtk_about_dialog_new(void);
+extern gint gtk_dialog_run(GtkDialog *dialog);
+extern void gtk_widget_destroy(GtkWidget *widget);
 
 int
 main(int argc,
@@ -25,7 +39,6 @@ main(int argc,
     g_autofree char *comments = NULL;
     const char *authors[2];
     GtkWidget *widget;
-    GtkAboutDialog *dialog;
 
     if (argc == 2 && infiltratr_string_equal(argv[1], "--print-metadata"))
         return infiltratr_project_info_print(stdout, info);
@@ -45,29 +58,24 @@ main(int argc,
     authors[1] = NULL;
 
     widget = gtk_about_dialog_new();
-    /* GTK 3's official cast macros intentionally pass through void * inside
-     * G_TYPE_CHECK_INSTANCE_CAST; the local call remains runtime type-checked. */
-    dialog = GTK_ABOUT_DIALOG(widget); /* NOLINT(bugprone-casting-through-void) */
-    gtk_window_set_title(GTK_WINDOW(widget), /* NOLINT(bugprone-casting-through-void) */
-                         "About Calendar");
-    gtk_about_dialog_set_program_name(dialog, info->program_name);
-    gtk_about_dialog_set_version(dialog, info->version);
-    gtk_about_dialog_set_comments(dialog, comments);
-    gtk_about_dialog_set_authors(dialog, authors);
-    gtk_about_dialog_set_website(dialog, info->website);
-    gtk_about_dialog_set_website_label(dialog, "Website");
-    gtk_about_dialog_set_copyright(dialog, info->copyright_text);
-    gtk_about_dialog_set_license_type(dialog, GTK_LICENSE_CUSTOM);
-    gtk_about_dialog_set_license(
-        dialog,
-        "Calendar is free software licensed under the GNU General Public "
-        "License version 3 or, at your option, any later version "
-        "(GPL-3.0-or-later).\n\n"
-        "See LICENSE in the source package for the complete licence text.");
-    gtk_about_dialog_set_wrap_license(dialog, TRUE);
-    gtk_about_dialog_set_logo_icon_name(dialog, info->icon_name);
-
-    (void)gtk_dialog_run(GTK_DIALOG(widget)); /* NOLINT(bugprone-casting-through-void) */
+    g_object_set(widget,
+                 "program-name", info->program_name,
+                 "version", info->version,
+                 "comments", comments,
+                 "authors", authors,
+                 "website", info->website,
+                 "website-label", "Website",
+                 "copyright", info->copyright_text,
+                 "license",
+                 "Calendar is free software licensed under the GNU General Public "
+                 "License version 3 or, at your option, any later version "
+                 "(GPL-3.0-or-later).\n\n"
+                 "See LICENSE in the source package for the complete licence text.",
+                 "wrap-license", TRUE,
+                 "logo-icon-name", info->icon_name,
+                 "title", "About Calendar",
+                 NULL);
+    (void)gtk_dialog_run((GtkDialog *)widget);
     gtk_widget_destroy(widget);
     return 0;
 }

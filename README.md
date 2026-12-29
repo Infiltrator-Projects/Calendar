@@ -51,7 +51,7 @@ Calendar systems available through System Settings include Gregorian, Julian, IS
 
 The applet can coexist with Cinnamon's stock Calendar applet and installs no project-owned daemon, polling service or autostart entry. System Settings is optional at runtime. Common's installed `temporal-v3` provider marker advertises that the writer/UI is currently installed, while the validated persisted policy is the durable system authority and survives writer removal. With neither a valid saved policy nor an installed richer authority, Calendar follows Mint/Cinnamon. Calendar monitors both the policy document and writer-marker boundary live and needs no background daemon.
 
-Calendar prefers the MB Corpo family names defined by the pinned Common typography contract when those typefaces are already available on the system, but it does not redistribute proprietary MB Corpo font binaries. Cinnamon's normal font fallback is therefore a required runtime path, not an error condition. Generated Cinnamon CSS remains regression-checked against Common's typography roles. Configuration stays in Cinnamon's xlet-settings renderer; About is a package-owned native GTK 3 helper launched out-of-process from Cinnamon. GTK is therefore confined to that presentation edge, while Calendar carries no project-owned Python settings host.
+Calendar prefers the MB Corpo family names defined by the pinned Common typography contract when those typefaces are already available on the system, but it does not redistribute proprietary MB Corpo font binaries. Cinnamon's normal font fallback is therefore a required runtime path, not an error condition. Generated Cinnamon CSS remains regression-checked against Common's typography roles. Configuration stays in Cinnamon's xlet-settings renderer; About is a package-owned native GTK 3 helper launched out-of-process from Cinnamon. The helper uses the GTK 3 runtime already provided by Cinnamon. It needs no GTK development headers or ICU development tools.
 
 Location-dependent clocks do not silently assume Greenwich. They show `N/A LOC` until geographic location is configured in **System Settings → Date & Time**. On a Mint-only installation with no persisted Infiltrator temporal policy those extended clock modes are not selected, so Calendar remains on Cinnamon's conventional clock path.
 
@@ -115,7 +115,7 @@ Install the development dependencies on Debian 13, Linux Mint 22 or Ubuntu 24.04
 
 ```bash
 sudo apt install build-essential clang debhelper gettext gobject-introspection gjs \
-    gir1.2-glib-2.0-dev libglib2.0-dev libgtk-3-dev nodejs pkg-config \
+    gir1.2-glib-2.0-dev libglib2.0-dev gir1.2-gtk-3.0 nodejs pkg-config \
     python3 shellcheck git
 ```
 

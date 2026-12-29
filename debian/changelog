@@ -2,6 +2,8 @@ calendar (1.0.133) unstable; urgency=medium
 
   * Remove obsolete ICU development checks and installer dependencies.
   * Qualify Chinese and Dangi providers with matching UI language support.
+  * Link the native About window to the GTK 3 runtime without installing the
+    GTK development stack and its ICU development dependency.
   * Verify both Calendar binaries and package dependencies on release.
 
  -- Shannon Smith <infiltratr@yandex.com>  Tue, 29 Dec 2026 22:59:17 +1100

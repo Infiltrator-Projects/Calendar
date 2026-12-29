@@ -196,8 +196,9 @@ LDFLAGS += -Wl,-z,relro,-z,now -Wl,--as-needed
 SHARED_LDFLAGS = $(LDFLAGS) -Wl,--version-script=src/abi/calendar.map
 GLIB_CFLAGS = $(shell $(PKG_CONFIG) --cflags gio-2.0 gobject-2.0)
 GLIB_LIBS = $(shell $(PKG_CONFIG) --libs gio-2.0 gobject-2.0)
-GTK_CFLAGS = $(shell $(PKG_CONFIG) --cflags gtk+-3.0)
-GTK_LIBS = $(shell $(PKG_CONFIG) --libs gtk+-3.0)
+# The About helper uses only the GTK 3 runtime shipped with Cinnamon.
+# Link the SONAME explicitly so no unversioned development symlink is required.
+ABOUT_LIBS = -l:libgtk-3.so.0 $(GLIB_LIBS)
 CORE_CFLAGS = $(shell $(PKG_CONFIG) --cflags glib-2.0)
 CORE_LIBS = $(shell $(PKG_CONFIG) --libs glib-2.0)
 DYNLIB_LIBS = -ldl
@@ -291,8 +292,6 @@ endif
 		echo "Missing build dependency: libglib2.0-dev" >&2; exit 1; }
 	@$(PKG_CONFIG) --exists glib-2.0 || { \
 		echo "Missing build dependency: libglib2.0-dev" >&2; exit 1; }
-	@$(PKG_CONFIG) --exists gtk+-3.0 || { \
-		echo "Missing build dependency: libgtk-3-dev" >&2; exit 1; }
 	@command -v msgfmt >/dev/null || { \
 		echo "Missing build dependency: gettext" >&2; exit 1; }
 	@command -v node >/dev/null || { \
@@ -358,10 +357,10 @@ pgo-train: $(BUILD_DIR)/pgo-train
 $(BUILD_DIR)/$(ABOUT_BINARY): src/app/about-dialog.c src/app/project-info.c \
 		src/app/project-info.h $(INFILTRATR_COMMON_ARCHIVE)
 	@mkdir -p "$(BUILD_DIR)"
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(GTK_CFLAGS) \
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(GLIB_CFLAGS) \
 		-frandom-seed=$(REPRO_SEED_PREFIX)-about-dialog \
 		src/app/about-dialog.c src/app/project-info.c \
-		$(INFILTRATR_COMMON_ARCHIVE) -o $@ $(LDFLAGS) $(GTK_LIBS) $(MATH_LIBS)
+		$(INFILTRATR_COMMON_ARCHIVE) -o $@ $(LDFLAGS) $(ABOUT_LIBS) $(MATH_LIBS)
 	chmod 0755 $@
 
 $(ABOUT_DESKTOP): $(ABOUT_DESKTOP_TEMPLATE)
@@ -598,10 +597,10 @@ $(BUILD_DIR)/calendar-abi-test: tests/test-abi.cpp
 validate-abi: $(BUILD_DIR)/calendar-abi-test $(BUILD_DIR)/$(LIB_REALNAME)
 	./$(BUILD_DIR)/calendar-abi-test --library "$(BUILD_DIR)/$(LIB_REALNAME)"
 
-validate-runtime-deps: $(BUILD_DIR)/$(LIB_REALNAME)
+validate-runtime-deps: $(BUILD_DIR)/$(LIB_REALNAME) $(BUILD_DIR)/$(ABOUT_BINARY)
 	@command -v readelf >/dev/null || { \
 		echo "Missing validation dependency: readelf" >&2; exit 1; }
-	@for binary in "$(BUILD_DIR)/$(LIB_REALNAME)"; do \
+	@for binary in "$(BUILD_DIR)/$(LIB_REALNAME)" "$(BUILD_DIR)/$(ABOUT_BINARY)"; do \
 		needed=$$(readelf -d "$$binary" | \
 			sed -n 's/.*Shared library: \[\([^]]*\)\].*/\1/p'); \
 		if printf '%s\n' "$$needed" | grep -Eq '^libicu(i18n|uc|data)\.so'; then \
@@ -703,11 +702,11 @@ static-analysis:
 		$(SOURCES) -- $(CPPFLAGS) $(GLIB_CFLAGS) \
 		-std=c11 -Wall -Wextra -Wpedantic
 	# The About helper is a separately linked production executable. Analyse it
-	# with its GTK boundary flags instead of contaminating the library source set.
+	# separately from the shared library.
 	clang-tidy \
 		-checks='-*,clang-analyzer-*,-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-reserved-identifier,performance-*,portability-*' \
 		-warnings-as-errors='clang-analyzer-*,bugprone-*,performance-*,portability-*' \
-		src/app/about-dialog.c -- $(CPPFLAGS) $(GTK_CFLAGS) \
+		src/app/about-dialog.c -- $(CPPFLAGS) $(GLIB_CFLAGS) \
 		-std=c11 -Wall -Wextra -Wpedantic
 
 install: all

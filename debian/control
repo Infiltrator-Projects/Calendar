@@ -10,7 +10,7 @@ Build-Depends:
  gobject-introspection <!pkg.calendar.bundled-gir>,
  gjs,
  libglib2.0-dev,
- libgtk-3-dev,
+ libgtk-3-0t64 | libgtk-3-0,
  nodejs,
  pkg-config,
  python3 <!pkg.calendar.bundled-gir>,

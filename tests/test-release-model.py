@@ -418,7 +418,10 @@ def main() -> None:
         ".github/workflows/pr.yml",
     ):
         contents = read(build_input)
-        for dependency in ("libicu-dev", "icu-i18n", "icu-uc"):
+        if build_input == ".github/workflows/ci.yml":
+            contents = "\n".join(line for line in contents.splitlines()
+                                 if not line.strip().startswith("for package in "))
+        for dependency in ("libicu-dev", "icu-i18n", "icu-uc", "libgtk-3-dev"):
             assert dependency not in contents, (build_input, dependency)
 
     for required_job in (
