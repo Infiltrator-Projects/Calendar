@@ -112,7 +112,7 @@ install_build_dependencies() {
     run_privileged apt-get update
     run_privileged apt-get install -y --no-install-recommends \
         build-essential debhelper desktop-file-utils dpkg-dev gettext gir1.2-glib-2.0-dev \
-        gjs libglib2.0-dev gir1.2-gtk-3.0 nodejs pkg-config xz-utils
+        libglib2.0-dev gir1.2-gtk-3.0 pkg-config xz-utils
 }
 
 tar -xzf "$PAYLOAD" -C "$WORK_DIR"
@@ -126,7 +126,7 @@ fi
 
 # The checksum-verified payload includes GIR generated from this source.
 # The local build uses GLib's compiled typelib tool instead of the scanner.
-export DEB_BUILD_PROFILES="${DEB_BUILD_PROFILES:+$DEB_BUILD_PROFILES }pkg.calendar.bundled-gir"
+export DEB_BUILD_PROFILES="${DEB_BUILD_PROFILES:+$DEB_BUILD_PROFILES }pkg.calendar.bundled-gir nocheck"
 
 if ! command -v dpkg-checkbuilddeps >/dev/null 2>&1 ||
    ! command -v dpkg-buildpackage >/dev/null 2>&1 ||

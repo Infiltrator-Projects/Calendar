@@ -15,7 +15,7 @@ trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 mkdir -p "$TMP/output" "$TMP/forbidden-tools"
 # CI has these tools for source qualification. Fail if the published native
 # installer starts using any of them to build the applet on a user's machine.
-for tool in python3 g-ir-scanner g-ir-compiler; do
+for tool in python3 g-ir-scanner g-ir-compiler node nodejs gjs; do
     cat > "$TMP/forbidden-tools/$tool" <<'EOF'
 #!/bin/sh
 printf 'Unexpected tool in Calendar native build: %s\n' "$0" >&2
@@ -57,6 +57,14 @@ test -f "$TMP/native/usr/lib/$MULTIARCH/libcalendar.so.0.0.0"
 test -f \
     "$TMP/native/usr/lib/$MULTIARCH/girepository-1.0/Calendar-1.0.typelib"
 test -x "$TMP/native/usr/libexec/calendar-about"
+dpkg-deb -f "$DEB" Depends Pre-Depends > "$TMP/dependencies"
+for binary in "$TMP/native/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" "$TMP/native/usr/libexec/calendar-about"; do
+    readelf -dW "$binary" >> "$TMP/dependencies"
+done
+if grep -Eq 'libicu|icu-devtools' "$TMP/dependencies"; then
+    echo "Unexpected ICU dependency in native Calendar" >&2
+    exit 1
+fi
 test -f "$TMP/native/usr/share/cinnamon/applets/calendar@the-infiltratr/stylesheet.css"
 cmp "$ROOT/docs/Calendar.pdf" "$TMP/native/System/Resources/Documentation/Calendar.pdf"
 test ! -e "$TMP/native/usr/share/cinnamon/applets/calendar@the-infiltratr/settings.py"

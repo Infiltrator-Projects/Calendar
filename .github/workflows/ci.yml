@@ -34,7 +34,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential clang desktop-file-utils gettext gobject-introspection gjs curl \
+            build-essential at-spi2-core dbus-daemon clang desktop-file-utils gettext gobject-introspection gjs curl \
             gir1.2-glib-2.0-dev libglib2.0-dev gir1.2-gtk-3.0 nodejs \
             pkg-config python3 shellcheck xauth xdotool xvfb xz-utils
       - name: Install independently released provider test dependencies
@@ -68,7 +68,7 @@ jobs:
           fi
       - name: Reopen native About dialog twice under Xvfb
         if: matrix.compiler == 'gcc'
-        run: G_DEBUG=fatal-warnings xvfb-run -a tools/about-dialog-smoke.sh ./build/calendar-about
+        run: dbus-run-session -- xvfb-run -a env G_DEBUG=fatal-warnings tools/about-dialog-smoke.sh ./build/calendar-about
       - name: Probe exact-version live Cinnamon qualification
         if: matrix.compiler == 'gcc'
         id: live-cinnamon

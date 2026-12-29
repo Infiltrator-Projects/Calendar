@@ -8,10 +8,10 @@ Build-Depends:
  gettext,
  gir1.2-glib-2.0-dev,
  gobject-introspection <!pkg.calendar.bundled-gir>,
- gjs,
+ gjs <!nocheck>,
  libglib2.0-dev,
  libgtk-3-0t64 | libgtk-3-0,
- nodejs,
+ nodejs <!nocheck>,
  pkg-config,
  python3 <!pkg.calendar.bundled-gir>,
  xz-utils

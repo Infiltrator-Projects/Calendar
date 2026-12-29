@@ -294,10 +294,6 @@ endif
 		echo "Missing build dependency: libglib2.0-dev" >&2; exit 1; }
 	@command -v msgfmt >/dev/null || { \
 		echo "Missing build dependency: gettext" >&2; exit 1; }
-	@command -v node >/dev/null || { \
-		echo "Missing test dependency: nodejs" >&2; exit 1; }
-	@command -v gjs >/dev/null || { \
-		echo "Missing test dependency: gjs" >&2; exit 1; }
 	@command -v xz >/dev/null || { \
 		echo "Missing build dependency: xz" >&2; exit 1; }
 
@@ -561,6 +557,8 @@ $(BUILD_DIR)/calendar-runtime-loader: tools/update-runtime-loader.cpp
 	$(CXX) -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror "$<" -o "$@"
 
 validate-js: validate-settings-generated $(BUILD_DIR)/calendar-runtime-loader
+	@command -v node >/dev/null || { \
+		echo "Missing test dependency: nodejs" >&2; exit 1; }
 	./$(BUILD_DIR)/calendar-runtime-loader --check
 	@python3 -c 'import json; \
 	from pathlib import Path; \
@@ -612,6 +610,8 @@ validate-runtime-deps: $(BUILD_DIR)/$(LIB_REALNAME) $(BUILD_DIR)/$(ABOUT_BINARY)
 
 
 smoke-gjs: $(BUILD_DIR)/$(GIR).typelib
+	@command -v gjs >/dev/null || { \
+		echo "Missing test dependency: gjs" >&2; exit 1; }
 	LD_LIBRARY_PATH="$(abspath $(BUILD_DIR))$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" \
 	GI_TYPELIB_PATH="$(abspath $(BUILD_DIR))$${GI_TYPELIB_PATH:+:$$GI_TYPELIB_PATH}" \
 	CALENDAR_EXPECTED_VERSION="$(VERSION)" \
