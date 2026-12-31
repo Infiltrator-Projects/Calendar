@@ -700,11 +700,16 @@ function evaluatePanelClock() {
         start_at_location() { observations.starts += 1; },
         stop() { observations.stops += 1; },
     };
-    return { PanelClock: context.__PanelClock, systemClock, observations };
+    return {
+        PanelClock: context.__PanelClock,
+        DatePart: context.imports.gi.Calendar.DatePart,
+        systemClock,
+        observations,
+    };
 }
 
 function testPanelClockDefensiveFormatting() {
-    const { PanelClock, systemClock, observations } = evaluatePanelClock();
+    const { PanelClock, systemClock, observations, DatePart } = evaluatePanelClock();
     let shellReads = 0;
     const clock = {
         get_clock() { shellReads++; return "12:34"; },
@@ -744,6 +749,22 @@ function testPanelClockDefensiveFormatting() {
         "12:34",
         "conventional modes must use WallClock text"
     );
+
+    const gregorian = {
+        format_date_part(year, month, day, part) {
+            return part === DatePart.FULL ? "Thursday, 31 December 2026" : "31 December 2026";
+        },
+    };
+    const decimal = { get_time() { return "8:64:88"; } };
+    const dated = { ...base, showDate: true };
+    assert.equal(
+        PanelClock.panelText(clock, decimal, dated, gregorian),
+        "Thursday, 31 December 2026 8:64:88",
+        "the horizontal panel must show the provider's full date with the native time"
+    );
+    assert.equal(PanelClock.panelText(clock, decimal, base, gregorian), "8:64:88");
+    assert.equal(PanelClock.panelText(clock, decimal, { ...dated, vertical: true }, gregorian), "8:64:88");
+    assert.equal(PanelClock.todayDisplay(clock, gregorian, dated).shortDate, "31 December 2026");
 
     const selectedCalendar = {
         format_date_part() { return "Positivist 13 Gutenberg 238"; },

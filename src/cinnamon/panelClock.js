@@ -12,8 +12,8 @@
  *
  * Explicit conventional 12/24-hour selections are rendered and scheduled by
  * their independent installed clock resources. OS-following "standard" still
- * uses CinnamonDesktop.WallClock for locale-specific time. WallClock remains
- * responsible for Gregorian date text surrounding the native clock token.
+ * uses CinnamonDesktop.WallClock for locale-specific time. The selected
+ * calendar supplies the full date for the horizontal panel.
  */
 
 const NativeCalendar = imports.gi.Calendar;
@@ -163,7 +163,7 @@ function selectedCalendarPanelDate(primaryCalendarSystem, config) {
             today.getFullYear(),
             today.getMonth() + 1,
             today.getDate(),
-            NativeCalendar.DatePart.SHORT
+            NativeCalendar.DatePart.FULL
         );
         return typeof text === "string" && text.length > 0 ? text : _("Calendar unavailable");
     } catch (error) {

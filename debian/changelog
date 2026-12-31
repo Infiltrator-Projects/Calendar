@@ -1,3 +1,11 @@
+calendar (1.0.134) unstable; urgency=medium
+
+  * Show the selected calendar's full date on the horizontal panel so
+    the weekday matches the Date & Time preview in System Settings.
+  * Keep the selected clock, hidden date and vertical panel behaviour.
+
+ -- Shannon Smith <infiltratr@yandex.com>  Thu, 31 Dec 2026 20:49:35 +1100
+
 calendar (1.0.133) unstable; urgency=medium
 
   * Remove obsolete ICU development checks and installer dependencies.
