@@ -853,20 +853,38 @@ test_nuremberg_clock_boundaries(void)
     g_assert_true(strstr(text, "NUR-D") != NULL || strstr(text, "NUR-N") != NULL);
     g_clear_pointer(&text, g_free);
     {
-        g_autoptr(GDateTime) before_wendetag =
+        g_autoptr(GDateTime) before_midnight =
             g_date_time_new_utc(2026, 7, 19, 23, 59, 59.0);
         gint64 near_midnight;
         guint delay;
 
-        g_assert_nonnull(before_wendetag);
+        g_assert_nonnull(before_midnight);
         near_midnight =
             calendar_i64_add_saturating(
                 calendar_i64_multiply_saturating(
-                    g_date_time_to_unix(before_wendetag), G_USEC_PER_SEC),
+                    g_date_time_to_unix(before_midnight), G_USEC_PER_SEC),
                 900000);
         delay = calendar_time_delay_to_next_tick_at_location(
             historical, near_midnight, 0, FALSE, NAN, NAN);
-        g_assert_cmpuint(delay, <=, 100U);
+        /* The civil date changes in 100 ms. The Nuremberg clock ticks
+         * when its apparent solar minute changes, independently of UTC. */
+        g_assert_cmpuint(delay, >, 100U);
+        g_assert_cmpuint(delay, <=, 61000U);
+        const gint64 tick = near_midnight + (gint64)delay * G_TIME_SPAN_MILLISECOND;
+        g_autofree gchar *initial = calendar_format_time_at_location(
+            historical, near_midnight, 0, FALSE, FALSE, NAN, NAN);
+        g_autofree gchar *midnight = calendar_format_time_at_location(
+            historical, near_midnight + 100 * G_TIME_SPAN_MILLISECOND,
+            0, FALSE, FALSE, NAN, NAN);
+        g_autofree gchar *before = calendar_format_time_at_location(
+            historical, tick - G_TIME_SPAN_MILLISECOND, 0, FALSE, FALSE, NAN, NAN);
+        g_autofree gchar *at = calendar_format_time_at_location(
+            historical, tick, 0, FALSE, FALSE, NAN, NAN);
+        g_assert_cmpstr(initial, !=, "");
+        g_assert_cmpstr(midnight, ==, initial);
+        g_assert_cmpstr(before, ==, initial);
+        g_assert_cmpstr(at, !=, "");
+        g_assert_cmpstr(at, !=, initial);
     }
 
     g_assert_cmpint(local, ==, CALENDAR_TIME_MODE_NUREMBERG_SOLAR);
