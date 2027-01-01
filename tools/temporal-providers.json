@@ -6,7 +6,7 @@
     "name": "Traditional Armenian Calendar",
     "package": "calendar-armenian-traditional",
     "resource": "/System/Libraries/Calendars/Traditional Armenian.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Calendar-Bahai",
@@ -15,7 +15,7 @@
     "name": "Bahai Badi Calendar",
     "package": "calendar-bahai",
     "resource": "/System/Libraries/Calendars/Bahai Badi.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.24"
   },
   {
     "repository": "Calendar-Buddhist",
@@ -24,7 +24,7 @@
     "name": "Buddhist Era Calendar",
     "package": "calendar-buddhist",
     "resource": "/System/Libraries/Calendars/Buddhist Era.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.23"
   },
   {
     "repository": "Calendar-Byzantine",
@@ -33,7 +33,7 @@
     "name": "Byzantine Anno Mundi Calendar",
     "package": "calendar-byzantine",
     "resource": "/System/Libraries/Calendars/Byzantine Anno Mundi.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Calendar-Chinese",
@@ -42,7 +42,7 @@
     "name": "Traditional Chinese Lunisolar Calendar",
     "package": "calendar-chinese",
     "resource": "/System/Libraries/Calendars/Traditional Chinese Lunisolar.so",
-    "minimum_version": "1.0.20"
+    "minimum_version": "1.0.26"
   },
   {
     "repository": "Calendar-Coptic",
@@ -51,7 +51,7 @@
     "name": "Coptic Calendar",
     "package": "calendar-coptic",
     "resource": "/System/Libraries/Calendars/Coptic.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.22"
   },
   {
     "repository": "Calendar-Dangi",
@@ -60,7 +60,7 @@
     "name": "Korean Dangi Calendar",
     "package": "calendar-dangi",
     "resource": "/System/Libraries/Calendars/Korean Dangi.so",
-    "minimum_version": "1.0.18"
+    "minimum_version": "1.0.24"
   },
   {
     "repository": "Calendar-Egyptian-Nabonassar",
@@ -69,7 +69,7 @@
     "name": "Egyptian Nabonassar Era Calendar",
     "package": "calendar-egyptian-nabonassar",
     "resource": "/System/Libraries/Calendars/Egyptian Nabonassar Era.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Calendar-Ethiopian",
@@ -78,7 +78,7 @@
     "name": "Ethiopian Amete Mihret Calendar",
     "package": "calendar-ethiopian",
     "resource": "/System/Libraries/Calendars/Ethiopian Amete Mihret.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.25"
   },
   {
     "repository": "Calendar-Ethiopic-Amete-Alem",
@@ -87,7 +87,7 @@
     "name": "Ethiopian Amete Alem Calendar",
     "package": "calendar-ethiopic-amete-alem",
     "resource": "/System/Libraries/Calendars/Ethiopian Amete Alem.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.21"
   },
   {
     "repository": "Calendar-French-Republican",
@@ -96,7 +96,7 @@
     "name": "French Republican Calendar",
     "package": "calendar-french-republican",
     "resource": "/System/Libraries/Calendars/French Republican.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Calendar-Gregorian",
@@ -105,7 +105,7 @@
     "name": "Gregorian Calendar",
     "package": "calendar-gregorian",
     "resource": "/System/Libraries/Calendars/Gregorian.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.21"
   },
   {
     "repository": "Calendar-Hebrew",
@@ -114,7 +114,7 @@
     "name": "Hebrew Calendar",
     "package": "calendar-hebrew",
     "resource": "/System/Libraries/Calendars/Hebrew.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Calendar-ISO-Week",
@@ -123,7 +123,7 @@
     "name": "ISO 8601 Week Calendar",
     "package": "calendar-iso-week",
     "resource": "/System/Libraries/Calendars/ISO 8601 Week.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.21"
   },
   {
     "repository": "Calendar-Indian",
@@ -132,7 +132,7 @@
     "name": "Indian National Saka Calendar",
     "package": "calendar-indian",
     "resource": "/System/Libraries/Calendars/Indian National Saka.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.22"
   },
   {
     "repository": "Calendar-International-Fixed",
@@ -141,7 +141,7 @@
     "name": "International Fixed Calendar",
     "package": "calendar-international-fixed",
     "resource": "/System/Libraries/Calendars/International Fixed.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Calendar-Islamic",
@@ -150,7 +150,7 @@
     "name": "Islamic Computational Calendar",
     "package": "calendar-islamic",
     "resource": "/System/Libraries/Calendars/Islamic Computational.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Calendar-Islamic-Civil",
@@ -159,7 +159,7 @@
     "name": "Islamic Civil Calendar",
     "package": "calendar-islamic-civil",
     "resource": "/System/Libraries/Calendars/Islamic Civil.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Calendar-Islamic-TBLA",
@@ -168,7 +168,7 @@
     "name": "Islamic Tabular Calendar Astronomical Epoch",
     "package": "calendar-islamic-tbla",
     "resource": "/System/Libraries/Calendars/Islamic Tabular Calendar Astronomical Epoch.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Calendar-Islamic-Umalqura",
@@ -177,7 +177,7 @@
     "name": "Islamic Umm al-Qura Calendar",
     "package": "calendar-islamic-umalqura",
     "resource": "/System/Libraries/Calendars/Islamic Umm al-Qura.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.24"
   },
   {
     "repository": "Calendar-Japanese",
@@ -186,7 +186,7 @@
     "name": "Japanese Imperial Era Calendar",
     "package": "calendar-japanese",
     "resource": "/System/Libraries/Calendars/Japanese Imperial Era.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Calendar-Julian",
@@ -195,7 +195,7 @@
     "name": "Julian Calendar",
     "package": "calendar-julian",
     "resource": "/System/Libraries/Calendars/Julian.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.21"
   },
   {
     "repository": "Calendar-Mayan",
@@ -204,7 +204,7 @@
     "name": "Maya Long Count Calendar",
     "package": "calendar-mayan",
     "resource": "/System/Libraries/Calendars/Maya Long Count.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Calendar-Minguo",
@@ -213,7 +213,7 @@
     "name": "Republic of China Minguo Calendar",
     "package": "calendar-minguo",
     "resource": "/System/Libraries/Calendars/Republic of China Minguo.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.22"
   },
   {
     "repository": "Calendar-Persian",
@@ -222,7 +222,7 @@
     "name": "Persian Solar Hijri Calendar",
     "package": "calendar-persian",
     "resource": "/System/Libraries/Calendars/Persian Solar Hijri.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Calendar-Positivist",
@@ -231,7 +231,7 @@
     "name": "Positivist Calendar",
     "package": "calendar-positivist",
     "resource": "/System/Libraries/Calendars/Positivist.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Calendar-Revised-Julian",
@@ -240,7 +240,7 @@
     "name": "Revised Julian Calendar",
     "package": "calendar-revised-julian",
     "resource": "/System/Libraries/Calendars/Revised Julian.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Calendar-Roman",
@@ -249,7 +249,7 @@
     "name": "Ancient Roman Calendar Notation",
     "package": "calendar-roman",
     "resource": "/System/Libraries/Calendars/Ancient Roman Notation.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.21"
   },
   {
     "repository": "Calendar-Swedish-Historical",
@@ -258,7 +258,7 @@
     "name": "Swedish Historical Calendar",
     "package": "calendar-swedish-historical",
     "resource": "/System/Libraries/Calendars/Swedish Historical.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Calendar-Thai-Buddhist-Solar",
@@ -267,7 +267,7 @@
     "name": "Historical Thai Buddhist Solar Calendar",
     "package": "calendar-thai-buddhist-solar",
     "resource": "/System/Libraries/Calendars/Historical Thai Buddhist Solar.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.17"
   },
   {
     "repository": "Calendar-World",
@@ -276,7 +276,7 @@
     "name": "World Calendar",
     "package": "calendar-world",
     "resource": "/System/Libraries/Calendars/World.so",
-    "minimum_version": "1.0.1"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Clock-Babylonian-Ancient",
@@ -285,7 +285,7 @@
     "name": "Ancient Babylonian Beru US Clock",
     "package": "clock-babylonian-ancient",
     "resource": "/System/Libraries/Clocks/Ancient Babylonian Beru US.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Clock-Babylonian-Hours",
@@ -294,7 +294,7 @@
     "name": "Renaissance Babylonian Hours Clock",
     "package": "clock-babylonian-hours",
     "resource": "/System/Libraries/Clocks/Renaissance Babylonian Hours.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Binary",
@@ -303,7 +303,7 @@
     "name": "Binary Digital Clock",
     "package": "clock-binary",
     "resource": "/System/Libraries/Clocks/Binary Digital.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Clock-Chinese-Ke",
@@ -312,7 +312,7 @@
     "name": "Traditional Chinese Hundred-Ke Clock",
     "package": "clock-chinese-ke",
     "resource": "/System/Libraries/Clocks/Traditional Chinese Hundred-Ke.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Chinese-Time",
@@ -321,7 +321,7 @@
     "name": "Traditional Chinese Double-Hour Clock",
     "package": "clock-chinese-time",
     "resource": "/System/Libraries/Clocks/Traditional Chinese Double-Hour.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Decimal",
@@ -330,7 +330,7 @@
     "name": "French Revolutionary Decimal Clock",
     "package": "clock-decimal",
     "resource": "/System/Libraries/Clocks/French Revolutionary Decimal.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Clock-Hexadecimal",
@@ -339,7 +339,7 @@
     "name": "Hexadecimal Day Clock",
     "package": "clock-hexadecimal",
     "resource": "/System/Libraries/Clocks/Hexadecimal Day.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Clock-Indian-Ghati",
@@ -348,7 +348,7 @@
     "name": "Traditional Indian Ghati Clock",
     "package": "clock-indian-ghati",
     "resource": "/System/Libraries/Clocks/Traditional Indian Ghati.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Internet",
@@ -357,7 +357,7 @@
     "name": "Swatch Internet Time Clock",
     "package": "clock-internet",
     "resource": "/System/Libraries/Clocks/Swatch Internet Time.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Italian-Hours",
@@ -366,7 +366,7 @@
     "name": "Historical Italian Hours Clock",
     "package": "clock-italian-hours",
     "resource": "/System/Libraries/Clocks/Historical Italian Hours.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Clock-Japanese-Temporal",
@@ -375,7 +375,7 @@
     "name": "Late Edo Japanese Temporal Clock",
     "package": "clock-japanese-temporal",
     "resource": "/System/Libraries/Clocks/Late Edo Japanese Temporal.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Clock-Japanese-Temporal-Early",
@@ -384,7 +384,7 @@
     "name": "Early Edo Japanese Temporal Clock",
     "package": "clock-japanese-temporal-early",
     "resource": "/System/Libraries/Clocks/Early Edo Japanese Temporal.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Clock-Julian",
@@ -393,7 +393,7 @@
     "name": "Astronomical Julian Date Clock",
     "package": "clock-julian",
     "resource": "/System/Libraries/Clocks/Astronomical Julian Date.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Mean-Solar",
@@ -402,7 +402,7 @@
     "name": "Local Mean Solar Clock",
     "package": "clock-mean-solar",
     "resource": "/System/Libraries/Clocks/Local Mean Solar.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.20"
   },
   {
     "repository": "Clock-Modified-Julian",
@@ -411,7 +411,7 @@
     "name": "Modified Julian Date Clock",
     "package": "clock-modified-julian",
     "resource": "/System/Libraries/Clocks/Modified Julian Date.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Nuremberg-Hours",
@@ -420,7 +420,7 @@
     "name": "Historical Nuremberg Great Clock",
     "package": "clock-nuremberg-hours",
     "resource": "/System/Libraries/Clocks/Historical Nuremberg Great.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.24"
   },
   {
     "repository": "Clock-Nuremberg-Solar",
@@ -429,7 +429,7 @@
     "name": "Nuremberg Style Solar Clock",
     "package": "clock-nuremberg-solar",
     "resource": "/System/Libraries/Clocks/Nuremberg Style Solar.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Clock-Roman-Temporal",
@@ -438,7 +438,7 @@
     "name": "Ancient Roman Temporal Clock",
     "package": "clock-roman-temporal",
     "resource": "/System/Libraries/Clocks/Ancient Roman Temporal.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.19"
   },
   {
     "repository": "Clock-Sidereal",
@@ -447,7 +447,7 @@
     "name": "Local Sidereal Clock",
     "package": "clock-sidereal",
     "resource": "/System/Libraries/Clocks/Local Sidereal.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.22"
   },
   {
     "repository": "Clock-Solar",
@@ -456,7 +456,7 @@
     "name": "Apparent Solar Clock",
     "package": "clock-solar",
     "resource": "/System/Libraries/Clocks/Apparent Solar.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Standard-12",
@@ -465,7 +465,7 @@
     "name": "Standard 12-Hour Clock",
     "package": "clock-standard-12",
     "resource": "/System/Libraries/Clocks/Standard 12-Hour.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.21"
   },
   {
     "repository": "Clock-Standard-24",
@@ -474,7 +474,7 @@
     "name": "Standard 24-Hour Clock",
     "package": "clock-standard-24",
     "resource": "/System/Libraries/Clocks/Standard 24-Hour.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   },
   {
     "repository": "Clock-Unix",
@@ -483,6 +483,6 @@
     "name": "Unix Epoch Clock",
     "package": "clock-unix",
     "resource": "/System/Libraries/Clocks/Unix Epoch.so",
-    "minimum_version": "1.0.0"
+    "minimum_version": "1.0.18"
   }
 ]
