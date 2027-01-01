@@ -60,7 +60,7 @@ This file records durable architectural decisions for Calendar. It complements `
 
 ## ADR-008 — Calendar and clock capabilities move toward filesystem-discovered resources
 
-**Decision.** Installed temporal capabilities use the filesystem-discovered resource concept defined by `Libraries/docs/TEMPORAL_PROVIDERS.md`. Calendar resources are direct native modules under `/System/Resources/Calendars` and expose Common's generic metadata ABI plus Common's versioned executable calendar-provider ABI. Clock resources use the same namespace concept and Common's executable clock-provider ABI for both rendering and scheduling.
+**Decision.** Installed temporal capabilities use the filesystem-discovered resource concept defined by `Libraries/docs/TEMPORAL_PROVIDERS.md`. Calendar resources are direct native modules under `/System/Libraries/Calendars` and expose Common's generic metadata ABI plus Common's versioned executable calendar-provider ABI. Clock resources use the same namespace concept and Common's executable clock-provider ABI for both rendering and scheduling.
 
 **Why.** Adding a temporal system should be an installation operation, not coordinated edits to Calendar, Common and System Settings merely to make the system visible. The executable behaviour contract therefore belongs at the system/Common boundary rather than inside the Calendar application.
 

@@ -40,7 +40,7 @@ features. A fixed defect should gain the narrowest useful permanent regression
 test. Tests that are completely subsumed by stronger coverage should be
 consolidated rather than retained for historical reasons.
 
-The temporal resource migration is complete for the declared catalogue: thirty-one calendars and twenty-three explicit clocks. Each is an independently installed module under `/System/Resources/Calendars` or `/System/Resources/Clocks`. Common validates metadata and executable provider ABIs before advertising installed capabilities. Calendar, Files and System Settings are consumers; no UI owns a duplicate implementation or a hidden fallback. Missing resources preserve the user's policy and remain visibly unavailable.
+The temporal resource migration is complete for the declared catalogue: thirty-one calendars and twenty-three explicit clocks. Each is an independently installed module under `/System/Libraries/Calendars` or `/System/Libraries/Clocks`. Common validates metadata and executable provider ABIs before advertising installed capabilities. Calendar, Files and System Settings are consumers; no UI owns a duplicate implementation or a hidden fallback. Missing resources preserve the user's policy and remain visibly unavailable.
 
 ## Optional expansion
 

@@ -105,7 +105,7 @@ There are **three different settings owners**. Calendar's own configuration cont
 
 A valid saved shared policy continues to apply even if the optional System Settings interface is later removed. Without a valid policy, Calendar follows Cinnamon's conventional clock/date settings.
 
-**Independent resources.** Calendar consumes installed providers but does not install, implement or document every clock or calendar system. Each clock or calendar package installs separately under `/System/Resources/Clocks` or `/System/Resources/Calendars` and owns its own PDF. A missing or invalid provider is not silently replaced by an invented equivalent.
+**Independent resources.** Calendar consumes installed providers but does not install, implement or document every clock or calendar system. Each clock or calendar package installs separately under `/System/Libraries/Clocks` or `/System/Libraries/Calendars` and owns its own PDF. A missing or invalid provider is not silently replaced by an invented equivalent.
 
 **Location-dependent display.** Some independent clock resources need latitude/longitude. Configure location in the shared Date & Time settings. `N/A LOC` means the selected mode requires a location and none is valid. Calendar does not assume Greenwich. At high latitudes some astronomical events may be genuinely undefined.
 
@@ -145,7 +145,7 @@ A valid saved shared policy continues to apply even if the optional System Setti
 
 **Open About:** popup > About Calendar.
 
-**Installed manual:** `/System/Resources/Documentation/Calendar.pdf`.
+The installed manual is `/System/Resources/Manuals/Programs/Calendar.pdf`.
 
 **Upstream source:** `https://github.com/Infiltrator-Projects/Calendar`.
 
