@@ -151,7 +151,7 @@ Install the generic packages with:
 ```bash
 sudo apt install ./calendar_<version>_amd64.deb
 # Optional examples from the configured Infiltrator repository:
-sudo apt install infiltrator-calendar-gregorian infiltrator-clock-standard-24
+sudo apt install calendar-gregorian clock-standard-24
 ```
 
 Or use the native PGO builder:

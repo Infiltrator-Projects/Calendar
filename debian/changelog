@@ -1,3 +1,10 @@
+calendar (1.0.135) unstable; urgency=medium
+
+  * Match the 31 calendar and 23 clock packages in the optional provider
+    list and verify their published files under the standalone names.
+
+ -- Shannon Smith <infiltratr@yandex.com>  Sat, 02 Jan 2027 00:08:04 +1100
+
 calendar (1.0.134) unstable; urgency=medium
 
   * Show the selected calendar's full date on the horizontal panel so
