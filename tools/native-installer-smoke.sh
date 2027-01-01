@@ -56,9 +56,9 @@ grep -q '^Build mode: local hardware-native PGO-trained ' \
 test -f "$TMP/native/usr/lib/$MULTIARCH/libcalendar.so.0.0.0"
 test -f \
     "$TMP/native/usr/lib/$MULTIARCH/girepository-1.0/Calendar-1.0.typelib"
-test -x "$TMP/native/usr/libexec/calendar-about"
+test -x "$TMP/native/Programs/Calendar"
 dpkg-deb -f "$DEB" Depends Pre-Depends > "$TMP/dependencies"
-for binary in "$TMP/native/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" "$TMP/native/usr/libexec/calendar-about"; do
+for binary in "$TMP/native/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" "$TMP/native/Programs/Calendar"; do
     readelf -dW "$binary" >> "$TMP/dependencies"
 done
 if grep -Eq 'libicu|icu-devtools' "$TMP/dependencies"; then
@@ -66,14 +66,14 @@ if grep -Eq 'libicu|icu-devtools' "$TMP/dependencies"; then
     exit 1
 fi
 test -f "$TMP/native/usr/share/cinnamon/applets/calendar@the-infiltratr/stylesheet.css"
-cmp "$ROOT/docs/Calendar.pdf" "$TMP/native/System/Resources/Documentation/Calendar.pdf"
+cmp "$ROOT/docs/Calendar.pdf" "$TMP/native/System/Resources/Manuals/Programs/Calendar.pdf"
 test ! -e "$TMP/native/usr/share/cinnamon/applets/calendar@the-infiltratr/settings.py"
 test ! -e "$TMP/native/usr/share/fonts/truetype/calendar"
 test -f \
     "$TMP/native/usr/share/locale/en_AU/LC_MESSAGES/calendar@the-infiltratr.mo"
-"$TMP/native/usr/libexec/calendar-about" --print-metadata |
+"$TMP/native/Programs/Calendar" --print-metadata |
     grep -qx "version=$VERSION"
-"$TMP/native/usr/libexec/calendar-about" --print-metadata |
+"$TMP/native/Programs/Calendar" --print-metadata |
     grep -qx "build-profile=native"
 
 CALENDAR_EXPECTED_VERSION="$VERSION" \

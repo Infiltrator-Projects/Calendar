@@ -23,8 +23,8 @@ DIST_DIR := dist
 # authoritative when the preferred MB Corpo families are unavailable.
 INFILTRATR_COMMON_DIR := src/vendor/infiltratr-common
 INFILTRATR_COMMON_URL := https://github.com/Infiltrator-Projects/Libraries.git
-INFILTRATR_COMMON_COMMIT := 1315ab588c7de7d35ae64039bfb006d7e7c5ca27
-INFILTRATR_COMMON_VERSION := 1.19.80
+INFILTRATR_COMMON_COMMIT := 723228db177551da3464b5fcd445992bf20c74c9
+INFILTRATR_COMMON_VERSION := 1.19.100
 LIB_BASENAME := calendar
 LIB_SONAME := lib$(LIB_BASENAME).so.0
 LIB_REALNAME := lib$(LIB_BASENAME).so.0.0.0
@@ -115,8 +115,8 @@ CORE_OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(CORE_SOURCES))
 CORE_ARCHIVE := $(BUILD_DIR)/libcalendar-core.a
 # Independent Calendar-* and Clock-* repositories build/publish provider modules;
 # Common owns the provider ABI, validation and runtime discovery only.
-CALENDAR_RESOURCE_BUILD_DIR ?= /System/Resources/Calendars
-CLOCK_RESOURCE_BUILD_DIR ?= /System/Resources/Clocks
+CALENDAR_RESOURCE_BUILD_DIR ?= /System/Libraries/Calendars
+CLOCK_RESOURCE_BUILD_DIR ?= /System/Libraries/Clocks
 TEST_CLOCK_RESOURCE_CPPFLAG := -DCALENDAR_NATIVE_CLOCK_RESOURCE_DIRECTORY=\"$(CLOCK_RESOURCE_BUILD_DIR)\"
 TEST_CALENDAR_RESOURCE_CPPFLAG := -DCALENDAR_NATIVE_CALENDAR_RESOURCE_DIRECTORY=\"$(CALENDAR_RESOURCE_BUILD_DIR)\"
 RUNTIME_CALENDAR_FIXTURE_DIR := $(BUILD_DIR)/calendar-resource-fixture
@@ -361,7 +361,7 @@ $(BUILD_DIR)/$(ABOUT_BINARY): src/app/about-dialog.c src/app/project-info.c \
 
 $(ABOUT_DESKTOP): $(ABOUT_DESKTOP_TEMPLATE)
 	@mkdir -p "$(BUILD_DIR)"
-	@sed 's|@ABOUT_EXEC@|$(PREFIX)/libexec/$(ABOUT_BINARY)|g' "$<" > "$@"
+	@sed 's|@ABOUT_EXEC@|/Programs/Calendar|g' "$<" > "$@"
 
 translations:
 	@mkdir -p "$(BUILD_DIR)/locale"
@@ -717,7 +717,7 @@ install: all
 	install -Dm644 "$(BUILD_DIR)/$(GIR).typelib" \
 		"$(DESTDIR)$(LIBDIR)/girepository-1.0/$(GIR).typelib"
 	install -Dm755 "$(BUILD_DIR)/$(ABOUT_BINARY)" \
-		"$(DESTDIR)$(PREFIX)/libexec/$(ABOUT_BINARY)"
+		"$(DESTDIR)/Programs/Calendar"
 	install -Dm644 "$(ABOUT_DESKTOP)" \
 		"$(DESTDIR)$(PREFIX)/share/applications/calendar-about.desktop"
 	install -Dm644 "$(ICON_SRC)" \
@@ -744,7 +744,7 @@ install: all
 	install -m644 README.md \
 		"$(DESTDIR)$(PREFIX)/share/doc/calendar/"
 	install -Dm644 docs/Calendar.pdf \
-		"$(DESTDIR)/System/Resources/Documentation/Calendar.pdf"
+		"$(DESTDIR)/System/Resources/Manuals/Programs/Calendar.pdf"
 	printf 'Calendar source version: %s\nBuild mode: %s\nShared C library: Libraries %s\n' \
 		"$(VERSION)" "$(BUILD_DESCRIPTION)" "$(INFILTRATR_COMMON_VERSION)" \
 		> "$(BUILD_DIR)/BUILD-INFO"

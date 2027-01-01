@@ -29,8 +29,8 @@ Cinnamon owns desktop integration; Calendar owns application and event behaviour
 All thirty-one calendar implementations and twenty-three explicit clock modes
 are independently installed system resources. Each `Calendar-*` or `Clock-*`
 repository owns its module, tests, translations, package and native installer.
-Their packages own the files under `/System/Resources/Calendars/` and
-`/System/Resources/Clocks/`; removing an application leaves those packages
+Their packages own the files under `/System/Libraries/Calendars/` and
+`/System/Libraries/Clocks/`; removing an application leaves those packages
 installed. Common owns neutral APIs, validated discovery/loading and the policy
 bridge. Provider implementation source lives only in its owning repository.
 Calendar, Files, Settings and the desktop consume the same installed providers.

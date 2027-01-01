@@ -1,3 +1,9 @@
+calendar (1.0.136) unstable; urgency=medium
+
+  * Use the native library, manual and program layout.
+
+ -- Shannon Smith <infiltratr@yandex.com>  Sat, 02 Jan 2027 07:00:00 +1100
+
 calendar (1.0.135) unstable; urgency=medium
 
   * Match the 31 calendar and 23 clock packages in the optional provider

@@ -22,20 +22,20 @@ dpkg-deb -x "$DEB" "$TMP/generic"
 STAGE="$TMP/generic"
 test -f "$STAGE/usr/lib/$MULTIARCH/libcalendar.so.0.0.0"
 test -f "$STAGE/usr/lib/$MULTIARCH/girepository-1.0/Calendar-1.0.typelib"
-test -x "$STAGE/usr/libexec/calendar-about"
+test -x "$STAGE/Programs/Calendar"
 test -f "$STAGE/usr/share/cinnamon/applets/calendar@the-infiltratr/applet.js"
 test -f "$STAGE/usr/share/cinnamon/applets/calendar@the-infiltratr/stylesheet.css"
 test -f "$STAGE/usr/share/cinnamon/applets/calendar@the-infiltratr/icon.png"
 test ! -e "$STAGE/usr/share/cinnamon/applets/calendar@the-infiltratr/settings.py"
 test -f "$STAGE/usr/share/locale/en_AU/LC_MESSAGES/calendar@the-infiltratr.mo"
-cmp "$ROOT/docs/Calendar.pdf" "$STAGE/System/Resources/Documentation/Calendar.pdf"
-test "$(head -c 5 "$STAGE/System/Resources/Documentation/Calendar.pdf")" = '%PDF-'
-test ! -e "$STAGE/System/Resources/Calendars"
-test ! -e "$STAGE/System/Resources/Clocks"
+cmp "$ROOT/docs/Calendar.pdf" "$STAGE/System/Resources/Manuals/Programs/Calendar.pdf"
+test "$(head -c 5 "$STAGE/System/Resources/Manuals/Programs/Calendar.pdf")" = '%PDF-'
+test ! -e "$STAGE/System/Libraries/Calendars"
+test ! -e "$STAGE/System/Libraries/Clocks"
 test "$(find "$STAGE/System/Resources" -type f | wc -l)" -eq 1
 test ! -e "$STAGE/usr/share/fonts/truetype/calendar"
-"$STAGE/usr/libexec/calendar-about" --print-metadata | grep -qx "version=$VERSION"
-"$STAGE/usr/libexec/calendar-about" --print-metadata | grep -qx 'build-profile=generic'
+"$STAGE/Programs/Calendar" --print-metadata | grep -qx "version=$VERSION"
+"$STAGE/Programs/Calendar" --print-metadata | grep -qx 'build-profile=generic'
 grep -qx "Shared C library: Libraries $COMMON_VERSION" "$STAGE/usr/share/doc/calendar/BUILD-INFO"
 if grep -q -- '-march=native' "$STAGE/usr/share/doc/calendar/BUILD-INFO"; then
     echo 'Generic application package contains native-only tuning' >&2
@@ -46,7 +46,7 @@ if printf '%s\n' "$dependencies" | grep -Eiq 'libicu|icu-devtools'; then
     echo 'Calendar package must not require ICU' >&2
     exit 1
 fi
-for binary in "$STAGE/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" "$STAGE/usr/libexec/calendar-about"; do
+for binary in "$STAGE/usr/lib/$MULTIARCH/libcalendar.so.0.0.0" "$STAGE/Programs/Calendar"; do
     dynamic=$(readelf -dW "$binary")
     if printf '%s\n' "$dynamic" | grep -Eq 'Shared library: \[libicu'; then
         echo "Unexpected ICU dependency in $binary" >&2

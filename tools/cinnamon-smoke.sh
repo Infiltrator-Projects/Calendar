@@ -9,7 +9,7 @@ UUID=calendar@the-infiltratr
 SOURCE_DIR=src/cinnamon
 EXPECTED_VERSION=$(cat "$ROOT/VERSION")
 APPLET_DIR="${CALENDAR_APPLET_DIR:-/usr/share/cinnamon/applets/$UUID}"
-ABOUT="${CALENDAR_ABOUT:-/usr/libexec/calendar-about}"
+ABOUT="${CALENDAR_ABOUT:-/Programs/Calendar}"
 JS_RUNTIME="${CALENDAR_JS_RUNTIME:-}"
 if [ -z "$JS_RUNTIME" ]; then
     if command -v gjs >/dev/null 2>&1; then

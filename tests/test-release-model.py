@@ -359,7 +359,7 @@ def main() -> None:
     assert "resource_packages" in package_install
     assert "apt-get purge -y calendar" in package_install
     assert "infiltrator-calendar-resources" not in package_install
-    assert 'test -f "/System/Resources/Calendars/Hebrew Calendar.so"' in package_install
+    assert 'test -f "/System/Libraries/Calendars/Hebrew.so"' in package_install
     assert "apt-get purge -y $resource_packages" in package_install
     assert "dpkg-buildpackage" not in package_install
 

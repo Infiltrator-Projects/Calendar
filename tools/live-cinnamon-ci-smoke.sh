@@ -15,7 +15,7 @@ UID_NOW=$(id -u)
 RUNTIME_DIR="/run/user/$UID_NOW"
 SYSTEM_APPLET_DIR="/usr/share/cinnamon/applets/$UUID"
 USER_APPLET_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cinnamon/applets/$UUID"
-ABOUT=/usr/libexec/calendar-about
+ABOUT=/Programs/Calendar
 
 detect_session() {
     case "${XDG_CURRENT_DESKTOP:-}" in

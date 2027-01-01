@@ -217,18 +217,18 @@ grep -q '^Build mode: local hardware-native PGO-trained ' \
 test -f "$PACKAGE_ROOT/usr/lib/$MULTIARCH/libcalendar.so.0.0.0"
 test -f \
     "$PACKAGE_ROOT/usr/lib/$MULTIARCH/girepository-1.0/Calendar-1.0.typelib"
-test -x "$PACKAGE_ROOT/usr/libexec/calendar-about"
+test -x "$PACKAGE_ROOT/Programs/Calendar"
 test -f "$PACKAGE_ROOT/usr/share/icons/hicolor/256x256/apps/infiltratr-calendar.png"
 test -f "$PACKAGE_ROOT/usr/share/app-install/icons/calendar.png"
-cmp "$SOURCE_DIR/docs/Calendar.pdf" "$PACKAGE_ROOT/System/Resources/Documentation/Calendar.pdf"
+cmp "$SOURCE_DIR/docs/Calendar.pdf" "$PACKAGE_ROOT/System/Resources/Manuals/Programs/Calendar.pdf"
 test ! -e "$PACKAGE_ROOT/usr/share/fonts/truetype/calendar"
 test -f \
     "$PACKAGE_ROOT/usr/share/cinnamon/applets/calendar@the-infiltratr/icon.png"
 test -f \
     "$PACKAGE_ROOT/usr/share/locale/en_AU/LC_MESSAGES/calendar@the-infiltratr.mo"
-"$PACKAGE_ROOT/usr/libexec/calendar-about" --print-metadata |
+"$PACKAGE_ROOT/Programs/Calendar" --print-metadata |
     grep -qx "version=$VERSION"
-"$PACKAGE_ROOT/usr/libexec/calendar-about" --print-metadata |
+"$PACKAGE_ROOT/Programs/Calendar" --print-metadata |
     grep -qx "build-profile=native"
 
 mkdir -p "$OUTPUT_DIR"

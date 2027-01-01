@@ -107,24 +107,24 @@ done
 # The native Common loader deliberately uses the canonical system capability
 # directory. Install ONLY exact handoff modules into this disposable container;
 # never make the production loader accept arbitrary environment override paths.
-install -d /System/Resources/Calendars /System/Resources/Clocks
+install -d /System/Libraries/Calendars /System/Libraries/Clocks
 # Install qualified .so files directly with the compiler's canonical names.
 # No aliases or internal-ID filename substitutions.
 for record in "Calendars:31" "Clocks:23"; do
     kind=${record%%:*}
     expected=${record#*:}
-    source_directory="$STAGE_ROOT/System/Resources/$kind"
+    source_directory="$STAGE_ROOT/System/Libraries/$kind"
     actual=$(find "$source_directory" -maxdepth 1 -type f -name '*.so' | wc -l)
     if [[ "$actual" -ne "$expected" ]]; then
         echo "Qualified resources contain $actual $kind modules, expected $expected." >&2
         exit 1
     fi
     while IFS= read -r -d '' source; do
-        install -m 0644 "$source" "/System/Resources/$kind/"
+        install -m 0644 "$source" "/System/Libraries/$kind/"
     done < <(find "$source_directory" -maxdepth 1 -type f -name '*.so' -print0)
 done
 
-EXACT_ABOUT="$STAGE_ROOT/usr/libexec/calendar-about"
+EXACT_ABOUT="$STAGE_ROOT/Programs/Calendar"
 EXACT_TYPELIB=$(find "$STAGE_ROOT/usr/lib" -type f -name 'Calendar-1.0.typelib' -print -quit)
 EXACT_LIBRARY=$(find "$STAGE_ROOT/usr/lib" -type f -name 'libcalendar.so.0.0.0' -print -quit)
 if [[ ! -x "$EXACT_ABOUT" || -z "$EXACT_TYPELIB" || -z "$EXACT_LIBRARY" ]]; then

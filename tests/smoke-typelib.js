@@ -23,8 +23,8 @@ function installedModuleCount(directory) {
     dir.close();
     return count;
 }
-const installedCalendars = installedModuleCount("/System/Resources/Calendars");
-const installedClocks = installedModuleCount("/System/Resources/Clocks");
+const installedCalendars = installedModuleCount("/System/Libraries/Calendars");
+const installedClocks = installedModuleCount("/System/Libraries/Clocks");
 requireCondition(installedCalendars === 0 || installedCalendars === 31,
                  "incomplete installed calendar resource set");
 requireCondition(installedClocks === 0 || installedClocks === 23,
