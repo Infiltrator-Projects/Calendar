@@ -37,18 +37,16 @@ FONT_DIRS = [Path('/System/Resources/Fonts'), Path('/usr/local/share/fonts'), Pa
 
 
 def fonts(allow_fallback: bool):
-    files = {}
+    # Both families have a Title Regular face. Keep the family in the path.
     for directory in FONT_DIRS:
-        if directory.is_dir():
-            for file in directory.rglob('*.ttf'):
-                files.setdefault(file.name.lower(), file)
-    mb = ['mb_corpo_s_title_regular.ttf', 'mb_corpo_s_title_bold.ttf',
-          'mb_corpo_a_title_cond_regular.ttf']
-    # The verified Common baseline uses these three MB Corpo 1.010 Title faces.
-    if all(key in files for key in mb):
-        pdfmetrics.registerFont(TTFont('Body', str(files[mb[0]])))
-        pdfmetrics.registerFont(TTFont('Body-Bold', str(files[mb[1]])))
-        pdfmetrics.registerFont(TTFont('Brand', str(files[mb[2]])))
+        body = directory / 'MB Corpo S' / 'Title Regular.ttf'
+        bold = directory / 'MB Corpo S' / 'Title Bold.ttf'
+        brand = directory / 'MB Corpo A' / 'Title Condensed Regular.ttf'
+        if not all(face.is_file() for face in (body, bold, brand)):
+            continue
+        pdfmetrics.registerFont(TTFont('Body', str(body)))
+        pdfmetrics.registerFont(TTFont('Body-Bold', str(bold)))
+        pdfmetrics.registerFont(TTFont('Brand', str(brand)))
         pdfmetrics.registerFontFamily('Body', normal='Body', bold='Body-Bold')
         return True
     if not allow_fallback:
